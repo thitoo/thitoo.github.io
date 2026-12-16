@@ -1,11 +1,12 @@
 import { profile } from '@/data/profile'
+import { SectionHeading } from '@/components/SectionHeading'
 
 const year = new Date().getFullYear()
 
 export function Contact() {
   return (
-    <footer id="contact" className="mx-auto max-w-4xl scroll-mt-20 px-6 py-16">
-      <h2 className="text-2xl font-bold text-accent">// contact</h2>
+    <footer id="contact" className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl snap-start snap-always flex-col justify-center px-6 py-12">
+      <SectionHeading>contact</SectionHeading>
       <p className="mt-4 text-muted">
         {profile.links.email ? (
           <>

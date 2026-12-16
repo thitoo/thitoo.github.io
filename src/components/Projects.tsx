@@ -1,9 +1,10 @@
 import { projects } from '@/data/profile'
+import { SectionHeading } from '@/components/SectionHeading'
 
 export function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-4xl scroll-mt-20 px-6 py-16">
-      <h2 className="text-2xl font-bold text-accent">// projects</h2>
+    <section id="projects" className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl snap-start snap-always flex-col justify-center px-6 py-12">
+      <SectionHeading>projects</SectionHeading>
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         {projects.map((p) => {
           const body = (
