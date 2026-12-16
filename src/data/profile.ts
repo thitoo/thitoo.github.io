@@ -7,7 +7,7 @@ export interface Project {
 }
 
 export const profile = {
-  name: 'Thitoo',
+  name: 'Thit Oo',
   roleHighlight: 'AI-Augmented',
   role: 'Software Engineer',
   tagline:
