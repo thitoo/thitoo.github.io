@@ -15,19 +15,20 @@ export function About() {
         ))}
       </div>
 
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {profile.highlights.map((h) => (
-          <li key={h.title} className="rounded-lg border border-line bg-surface p-4">
-            <h3 className="font-semibold text-accent">{h.title}</h3>
-            <p className="mt-2 text-sm text-muted">{h.text}</p>
+      <h3 className="mt-6 text-sm font-semibold text-accent">// core stack</h3>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {profile.skills.map((s) => (
+          <li key={s} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">
+            {s}
           </li>
         ))}
       </ul>
 
-      <ul className="mt-6 flex flex-wrap gap-2">
-        {profile.skills.map((s) => (
-          <li key={s} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">
-            {s}
+      <h3 className="mt-6 text-sm font-semibold text-accent">// tools</h3>
+      <ul className="mt-2 flex flex-wrap gap-2">
+        {profile.tools.map((t) => (
+          <li key={t} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">
+            {t}
           </li>
         ))}
       </ul>

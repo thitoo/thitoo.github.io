@@ -22,19 +22,21 @@ type Props = {
   ref?: Ref<HTMLDivElement>
   /** Names the head for the View Transition so it can morph into the scroll-cue head. */
   shared?: boolean
+  /** Legs and head bob while true; the baby stands still (peeking) when false. */
+  walking?: boolean
 }
 
-export function AlienBaby({ className, ref, shared = false }: Props) {
+export function AlienBaby({ className, ref, shared = false, walking = true }: Props) {
   return (
     <div ref={ref} aria-hidden="true" className={`relative text-accent ${className ?? ''}`}>
-      <div className="alien-head-bob relative z-10" style={{ viewTransitionName: shared ? 'alien-head' : undefined }}>
+      <div className={`${walking ? 'alien-head-bob ' : ''}relative z-10`} style={{ viewTransitionName: shared ? 'alien-head' : undefined }}>
         <AlienHead className="block w-full origin-bottom" />
       </div>
 
       <svg
         viewBox="0 -2 72 68"
         fill="none"
-        className="alien-walking relative mx-auto -mt-[13%] block w-[74%]"
+        className={`${walking ? 'alien-walking ' : ''}relative mx-auto -mt-[13%] block w-[74%]`}
         style={{ filter: 'drop-shadow(0 0 6px var(--glow))' }}
       >
         {/* Ground shadow */}
