@@ -1,8 +1,19 @@
-import { profile } from '../data/profile'
+import { useRef } from 'react'
+import { AlienHead } from '@/components/AlienHead'
+import { ScrollChevrons } from '@/components/ScrollChevrons'
+import { profile } from '@/data/profile'
+import { useScrollFade } from '@/hooks/useScrollFade'
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null)
+  // The scroll cue fades out as you scroll past the hero and back in when you return.
+  const cueRef = useScrollFade<HTMLAnchorElement>(sectionRef)
+
   return (
-    <section className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl flex-col justify-center px-6 py-16">
+    <section
+      ref={sectionRef}
+      className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl flex-col justify-center px-6 py-16"
+    >
       <p className="text-sm text-accent">&gt; {profile.role}</p>
       <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
         Greetings, earthling. I'm <span className="text-accent">{profile.name}</span>
@@ -26,11 +37,14 @@ export function Hero() {
         </a>
       </div>
       <a
+        ref={cueRef}
         href="#about"
         aria-label="Scroll to about section"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-2xl text-accent"
+        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-accent"
       >
-        ↓
+        <AlienHead className="h-12 w-auto" />
+        <span className="text-xs tracking-wide text-muted">Curious to know more? Come on down</span>
+        <ScrollChevrons className="h-6 w-6" />
       </a>
     </section>
   )
