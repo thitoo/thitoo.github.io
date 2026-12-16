@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Alien palette. Light: pale mint lab. Dark: deep space with neon green. */
+:root {
+  --bg: #f1faf5;
+  --surface: #ffffff;
+  --line: #b7dfc7;
+  --fg: #0b1f15;
+  --muted: #3c5c4b;
+  --accent: #047857;
+  --on-accent: #ffffff;
+  --glow: rgba(4, 120, 87, 0.18);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #04080a;
+  --surface: #0a1511;
+  --line: #14402a;
+  --fg: #d6f7e3;
+  --muted: #86b79d;
+  --accent: #39ff88;
+  --on-accent: #04110a;
+  --glow: rgba(57, 255, 136, 0.35);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --shadow-glow: 0 0 24px var(--glow);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-bg font-mono text-fg antialiased;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% -10%, var(--glow), transparent),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(ellipse 60% 40% at 50% -10%, var(--glow), transparent),
+    linear-gradient(rgba(57, 255, 136, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 255, 136, 0.06) 1px, transparent 1px);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
