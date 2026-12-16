@@ -1,3 +1,4 @@
+import { AlienHead } from '@/components/AlienHead'
 import { profile } from '@/data/profile'
 
 export function Hero() {
@@ -28,9 +29,9 @@ export function Hero() {
       <a
         href="#about"
         aria-label="Scroll to about section"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-2xl text-accent"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-accent"
       >
-        ↓
+        <AlienHead className="h-12 w-auto" />
       </a>
     </section>
   )
