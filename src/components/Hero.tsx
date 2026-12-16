@@ -33,7 +33,7 @@ export function Hero() {
           <span className="animate-pulse text-accent">_</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted">{profile.tagline}</p>
-        <blockquote className="mt-5 text-sm text-accent italic">“{profile.motto}”</blockquote>
+        <blockquote className="mt-5 text-lg text-accent font-bold italic">“{profile.motto}”</blockquote>
         {/* <div className="mt-8 flex gap-4">
           <a
             href="#projects"

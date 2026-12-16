@@ -12,10 +12,10 @@ export const profile = {
   role: 'Software Engineer',
   tagline:
     'I began my career engineering Native Android apps,learning firsthand how every millisecond and megabyte affects real users. That foundation carried me into React, React Native, and modular web frontends, and today guides my current mission: building resilient APIs and microservices with Go and AWS. I build with AI, think first, and obsess over clean architecture and intuitive UX.',
-  motto: 'Native Android roots. Cross-platform reach. Cloud-native future.',
+  motto: 'Native Android roots. Cross-platform and web reach. Cloud-native future.',
   // One string per paragraph.
   about: [
-    'Senior web and mobile engineer with 8+ years of experience building high-reliability apps with React, React Native, Next.js, TypeScript and native Android. I specialize in responsive, hardware-connected mobile ecosystems that perform smoothly under real-world operational constraints.',
+    'Senior web and mobile engineer with 8+ years of experience building high-reliability apps with React, React Native, Next.js, TypeScript and native Android.',
     'I pair clean architecture with AI-augmented development: AI tooling helps me refactor faster, expand test coverage and keep technical debt low, without trading away code quality. I care about UX and UI, so what I ship is not only correct but also clear and pleasant to use.',
   ],
   highlights: [
