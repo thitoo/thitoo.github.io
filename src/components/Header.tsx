@@ -2,11 +2,11 @@ import { AlienHead } from '@/components/AlienHead'
 import { profile } from '@/data/profile'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
-const links = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
-]
+// const links = [
+//   { href: '#about', label: 'About' },
+//   { href: '#projects', label: 'Projects' },
+//   { href: '#contact', label: 'Contact' },
+// ]
 
 export function Header() {
   return (
