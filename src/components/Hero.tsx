@@ -11,8 +11,8 @@ export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
   const messageRef = useRef<HTMLDivElement>(null)
   const babyRef = useRef<HTMLDivElement>(null)
-  // Intro: the baby alien walks across the viewport unveiling the greeting, leaves through the
-  // right edge, then its head flies to the scroll-cue head.
+  // Intro: the baby alien walks across the viewport unveiling the greeting, then peeks in from the
+  // right edge before its head flies to the scroll-cue head.
   const phase = useHeroIntro(messageRef, babyRef)
   // The scroll cue fades out as you scroll past the hero and back in when you return.
   const cueRef = useScrollFade<HTMLAnchorElement>(sectionRef)
@@ -57,6 +57,7 @@ export function Hero() {
         <AlienBaby
           ref={babyRef}
           shared={phase !== 'done'}
+          walking={phase === 'walk'}
           className={`w-40 md:w-56 ${phase === 'done' ? 'invisible' : ''}`}
         />
       </div>
