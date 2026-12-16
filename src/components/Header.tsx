@@ -17,7 +17,7 @@ export function Header() {
           {profile.name}
         </a>
         <div className="flex items-center gap-6 text-sm">
-          <ul className="flex gap-6">
+          {/* <ul className="flex gap-6">
             {links.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className="text-muted hover:text-accent">
@@ -25,7 +25,7 @@ export function Header() {
                 </a>
               </li>
             ))}
-          </ul>
+          </ul> */}
           <ThemeToggle />
         </div>
       </nav>
