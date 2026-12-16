@@ -29,9 +29,14 @@ export function Hero() {
       <a
         href="#about"
         aria-label="Scroll to about section"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-accent"
+        className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 text-accent"
       >
         <AlienHead className="h-12 w-auto" />
+        <span className="text-xs tracking-wide text-muted">Curious to know more? Come on down</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-6 w-6 stroke-current">
+          <path className="scroll-chevron" d="m6 5 6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path className="scroll-chevron scroll-chevron-2" d="m6 12 6 6 6-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </a>
     </section>
   )
