@@ -1,4 +1,4 @@
-import { projects } from '../data/profile'
+import { projects } from '@/data/profile'
 
 export function Projects() {
   return (

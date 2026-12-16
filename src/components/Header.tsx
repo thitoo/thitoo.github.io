@@ -1,5 +1,5 @@
-import { profile } from '../data/profile'
-import { ThemeToggle } from './ThemeToggle'
+import { profile } from '@/data/profile'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
 const links = [
   { href: '#about', label: 'About' },
