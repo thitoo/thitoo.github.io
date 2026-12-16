@@ -42,10 +42,14 @@
 
 html {
   scroll-behavior: smooth;
+  /* Page-by-page scrolling: every section is one screen and snaps into place below the sticky header. */
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 3.5rem;
 }
 
 body {
   @apply bg-bg font-mono text-fg antialiased;
+  overflow-x: clip; /* the baby alien walks past the viewport edge; never show a sideways scrollbar */
   background-image:
     radial-gradient(ellipse 60% 40% at 50% -10%, var(--glow), transparent),
     linear-gradient(var(--line) 1px, transparent 1px),
@@ -137,6 +141,92 @@ body {
   animation-delay: -1.1s;
 }
 
+/* Beckoning arm: a slow "come here" wave from the shoulder. */
+@keyframes beckon {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+.alien-beckon {
+  animation: beckon 2.4s ease-in-out infinite;
+}
+
+/* Walk cycle: a bouncy trot. Legs swing from the hip, the body leans toward the
+   direction of travel and hops on every step, and the head bobs along. */
+@keyframes step {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes trot {
+  0%,
+  100% {
+    transform: rotate(1deg) translateY(0);
+  }
+  25%,
+  75% {
+    transform: rotate(4deg) translateY(-6px);
+  }
+  50% {
+    transform: rotate(7deg) translateY(0);
+  }
+}
+
+@keyframes head-bob {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25%,
+  75% {
+    transform: translateY(-3%) rotate(2deg);
+  }
+}
+
+.alien-walking {
+  transform-origin: 50% 100%;
+  animation: trot 0.55s ease-in-out infinite;
+}
+
+.alien-walking .alien-leg {
+  animation: step 0.55s ease-in-out infinite;
+}
+
+.alien-walking .alien-leg-r {
+  animation-delay: -0.275s;
+}
+
+.alien-head-bob {
+  animation: head-bob 0.55s ease-in-out infinite;
+}
+
+/* Scroll-cue label and chevrons show up after the alien head lands. */
+.cue-extra {
+  opacity: 0;
+  transition: opacity 0.6s ease 0.9s;
+}
+
+[data-phase='done'] .cue-extra {
+  opacity: 1;
+}
+
+/* Shared element transition: baby head flies to the scroll-cue head. */
+::view-transition-group(alien-head) {
+  animation-duration: 1.1s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -144,7 +234,16 @@ body {
   .alien-eye,
   .alien-tilt,
   .alien-antenna,
+  .alien-beckon,
   .scroll-chevron {
+    animation: none;
+  }
+  .cue-extra {
+    transition: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none;
   }
 }
