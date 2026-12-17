@@ -8,19 +8,17 @@ import { flushSync } from 'react-dom'
  *          right viewport edge, so only half of it shows.
  *  peek -> it stays there like Mr. Bean watching from a door, now and then ducking further out
  *          of sight and back.
- *  return -> it turns around and walks back across the viewport to the left edge.
- *  peekLeft -> it parks with its centre on the left edge and peeks the same way from there.
  *  done -> its head flies to the scroll-cue head (shared element transition)
  *
  * The peek -> done step runs inside a View Transition when supported, so the two elements
  * that share the same `view-transition-name` morph into each other.
  * With `prefers-reduced-motion` the intro is skipped and we start at `done`.
  */
-export type IntroPhase = 'walk' | 'peek' | 'return' | 'peekLeft' | 'done'
+export type IntroPhase = 'walk' | 'peek' | 'done'
 
 const EDGE_MARGIN = 24 // px from the viewport's left edge where the baby appears
 const WALK_SPEED = 280 // px per second
-const PEEK_MS = 4800 // how long it peeks at each edge (right, then left)
+const PEEK_MS = 4800 // how long it peeks before its head flies to the scroll cue
 
 // Fully clipped / fully shown. The generous negative insets keep glows and shadows from being cut.
 const HIDDEN = 'inset(-50px 100% -50px -50px)'
@@ -87,64 +85,16 @@ export function useHeroIntro(message: RefObject<HTMLElement | null>, baby: RefOb
     )
 
     let peek: Animation | undefined
-    let back: Animation | undefined
-    let peekLeft: Animation | undefined
     let peekTimer: number | undefined
-    let backFallback: number | undefined
     let walked = false
-    let returned = false
     let finished = false
-
-    // Hold, duck further out of sight (`out` is the direction), hold, then lean back in.
-    // `translate` is its own property, so it stacks on the walk's `transform`.
-    const peekFrames = (out: string): Keyframe[] => [
-      { translate: '0 0', offset: 0 },
-      { translate: '0 0', offset: 0.3 },
-      { translate: out, offset: 0.5 },
-      { translate: out, offset: 0.65 },
-      { translate: '0 0', offset: 0.9 },
-      { translate: '0 0', offset: 1 },
-    ]
-    const peekTiming: KeyframeAnimationOptions = { duration: 2400, easing: 'ease-in-out', iterations: Infinity }
 
     const finish = () => {
       if (finished) return
       finished = true
       window.clearTimeout(peekTimer)
-      window.clearTimeout(backFallback)
-      peekLeft?.cancel() // the shared head starts from the parked position
-      back?.cancel()
-      babyEl.style.scale = '' // face front again; the head is symmetric, so the swap is invisible
+      peek?.cancel() // the shared head starts from the parked position
       handoff(setPhase)
-    }
-
-    // Left edge: parked with its centre on the viewport's left edge, peeking from there.
-    const startPeekLeft = () => {
-      if (finished || peekLeft) return
-      window.clearTimeout(backFallback)
-      setPhase('peekLeft')
-      peekLeft = babyEl.animate(peekFrames('-38% 0'), peekTiming)
-      peekTimer = window.setTimeout(finish, PEEK_MS)
-    }
-
-    // Turn around and walk back to the left edge at the same pace.
-    const startReturn = () => {
-      if (finished || returned) return
-      returned = true
-      window.clearTimeout(peekTimer)
-      peek?.cancel()
-      babyEl.style.scale = '-1 1' // mirror it so it faces the way it walks; scales around its centre
-      setPhase('return')
-      const backDuration = Math.min(9000, Math.max(4000, (endX / WALK_SPEED) * 1000))
-      back = babyEl.animate(
-        // `transform` is applied inside the mirrored `scale`, so its x axis is flipped: these values are
-        // the negation of the real displacement (endX -> -centre).
-        [{ transform: `translateX(${-endX}px)` }, { transform: `translateX(${centre}px)` }],
-        { duration: backDuration, easing: 'linear', fill: 'both' },
-      )
-      walk.cancel() // `back` now owns the position
-      backFallback = window.setTimeout(startPeekLeft, backDuration + 300)
-      back.finished.then(startPeekLeft, () => {}) // rejects when cancelled
     }
 
     const startPeek = () => {
@@ -153,8 +103,20 @@ export function useHeroIntro(message: RefObject<HTMLElement | null>, baby: RefOb
       window.clearTimeout(walkFallback)
       unveil.cancel() // no clipping left behind
       setPhase('peek')
-      peek = babyEl.animate(peekFrames('38% 0'), peekTiming)
-      peekTimer = window.setTimeout(startReturn, PEEK_MS)
+      // `translate` is its own property, so it stacks on the walk's `transform`.
+      // Hold, duck further out of sight, hold, then lean back in.
+      peek = babyEl.animate(
+        [
+          { translate: '0 0', offset: 0 },
+          { translate: '0 0', offset: 0.3 },
+          { translate: '38% 0', offset: 0.5 },
+          { translate: '38% 0', offset: 0.65 },
+          { translate: '0 0', offset: 0.9 },
+          { translate: '0 0', offset: 1 },
+        ],
+        { duration: 2400, easing: 'ease-in-out', iterations: Infinity },
+      )
+      peekTimer = window.setTimeout(finish, PEEK_MS)
     }
 
     // Timer fallback: animation events can be late or missing (background tab, throttling).
@@ -163,17 +125,12 @@ export function useHeroIntro(message: RefObject<HTMLElement | null>, baby: RefOb
 
     return () => {
       walked = true
-      returned = true
       finished = true
       window.clearTimeout(walkFallback)
       window.clearTimeout(peekTimer)
-      window.clearTimeout(backFallback)
       walk.cancel()
       unveil.cancel()
       peek?.cancel()
-      back?.cancel()
-      peekLeft?.cancel()
-      babyEl.style.scale = ''
     }
   }, [message, baby])
 

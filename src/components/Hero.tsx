@@ -57,7 +57,7 @@ export function Hero() {
         <AlienBaby
           ref={babyRef}
           shared={phase !== 'done'}
-          walking={phase === 'walk' || phase === 'return'}
+          walking={phase === 'walk'}
           className={`w-40 md:w-56 ${phase === 'done' ? 'invisible' : ''}`}
         />
       </div>
