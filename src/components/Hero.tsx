@@ -4,26 +4,23 @@ import { AlienHead } from '@/components/AlienHead'
 import { ScrollChevrons } from '@/components/ScrollChevrons'
 import { SparklesIcon } from '@/components/SparklesIcon'
 import { profile } from '@/data/profile'
-import { useHeroIntro } from '@/hooks/useHeroIntro'
+import { useHeadHandoff } from '@/hooks/useHeadHandoff'
 import { useScrollFade } from '@/hooks/useScrollFade'
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
-  const messageRef = useRef<HTMLDivElement>(null)
-  const babyRef = useRef<HTMLDivElement>(null)
-  // Intro: the baby alien walks across the viewport unveiling the greeting, then peeks in from the
-  // right edge before its head flies to the scroll-cue head.
-  const phase = useHeroIntro(messageRef, babyRef)
+  // The baby peeks from the right edge, tilted; after 3s its head flies to the scroll-cue head.
+  const landed = useHeadHandoff(3000)
   // The scroll cue fades out as you scroll past the hero and back in when you return.
   const cueRef = useScrollFade<HTMLAnchorElement>(sectionRef)
 
   return (
     <section
       ref={sectionRef}
-      data-phase={phase}
+      data-phase={landed ? 'done' : 'peek'}
       className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl snap-start snap-always flex-col justify-center px-6 pt-10 pb-32 sm:pt-16 sm:pb-40"
     >
-      <div ref={messageRef}>
+      <div>
         <p className="flex items-center gap-1.5 text-sm text-fg">
           <SparklesIcon className="size-5 text-accent" />
           <span className="text-accent">{profile.roleHighlight}</span> {profile.role}
@@ -51,15 +48,13 @@ export function Hero() {
           </a>
         </div> */}
       </div>
-
-      {/* The baby walks through here, outside the layout flow, so the greeting keeps the full width. */}
-      <div className="pointer-events-none absolute top-10 bottom-32 left-6 sm:top-16 sm:bottom-40 z-10 flex items-center">
-        <AlienBaby
-          ref={babyRef}
-          shared={phase !== 'done'}
-          walking={phase === 'walk'}
-          className={`w-40 md:w-56 ${phase === 'done' ? 'invisible' : ''}`}
-        />
+          {/* //  */}
+      {/* The baby alien peeks in from the top right corner of the viewport, from the first paint: it sits
+          half past the right edge. Outside the layout flow, so the greeting keeps the full width. The box is as wide
+          as the viewport (not the centred section) so that "right edge" is the screen's edge, and it
+          clips the half that sticks out so the page never scrolls sideways. */}
+      <div className="pointer-events-none absolute top-4 left-1/2 z-10 flex w-screen -translate-x-1/2 justify-end overflow-x-clip sm:top-6">
+        <AlienBaby shared={!landed} className={`w-40 translate-x-1/2 -rotate-15 md:w-56 ${landed ? 'invisible' : ''}`} />
       </div>
 
       <a
@@ -71,10 +66,7 @@ export function Hero() {
         {/* Landing spot for the baby alien's head (shared element transition). */}
         <span
           className="block"
-          style={{
-            viewTransitionName: phase === 'done' ? 'alien-head' : undefined,
-            visibility: phase === 'done' ? 'visible' : 'hidden',
-          }}
+          style={{ viewTransitionName: landed ? 'alien-head' : undefined, visibility: landed ? 'visible' : 'hidden' }}
         >
           <AlienHead className="h-12 w-auto" />
         </span>
