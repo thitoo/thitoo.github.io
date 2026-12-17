@@ -2,9 +2,9 @@ import type { Ref } from 'react'
 import { AlienHead } from '@/components/AlienHead'
 
 // Chubby baby alien in a star-print onesie. Body language: head tilted, cheeky smile,
-// one hand on the hip and the other beckoning with a pointed finger, as if saying
+// one hand on the hip and the other (left) flashing a peace sign (V), as if saying
 // "hey, come take a look". The head is the shared AlienHead (blink, tilt, antennae).
-// Animations live in index.css: .alien-beckon and the walk cycle (.alien-walking, .alien-head-bob).
+// Animations live in index.css: .alien-beckon (the baby itself stands still).
 const SKIN = 'color-mix(in srgb, var(--accent) 22%, var(--surface))'
 const SUIT = 'color-mix(in srgb, var(--accent) 45%, var(--surface))'
 
@@ -22,27 +22,25 @@ type Props = {
   ref?: Ref<HTMLDivElement>
   /** Names the head for the View Transition so it can morph into the scroll-cue head. */
   shared?: boolean
-  /** Legs and head bob while true; the baby stands still (peeking) when false. */
-  walking?: boolean
 }
 
-export function AlienBaby({ className, ref, shared = false, walking = true }: Props) {
+export function AlienBaby({ className, ref, shared = false }: Props) {
   return (
     <div ref={ref} aria-hidden="true" className={`relative text-accent ${className ?? ''}`}>
-      <div className={`${walking ? 'alien-head-bob ' : ''}relative z-10`} style={{ viewTransitionName: shared ? 'alien-head' : undefined }}>
+      <div className="relative z-10" style={{ viewTransitionName: shared ? 'alien-head' : undefined }}>
         <AlienHead className="block w-full origin-bottom" />
       </div>
 
       <svg
         viewBox="0 -2 72 68"
         fill="none"
-        className={`${walking ? 'alien-walking ' : ''}relative mx-auto -mt-[13%] block w-[74%]`}
+        className="relative mx-auto -mt-[13%] block w-[74%]"
         style={{ filter: 'drop-shadow(0 0 6px var(--glow))' }}
       >
         {/* Ground shadow */}
         <ellipse cx="36" cy="64.5" rx="24" ry="2" fill="currentColor" opacity="0.18" />
 
-        {/* Legs and sneakers: each swings from the hip while walking */}
+        {/* Legs and sneakers */}
         <g className="alien-leg" style={{ transformOrigin: '27.5px 46px' }}>
           <g stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
             <rect x="22" y="44" width="11" height="14" rx="4.5" style={{ fill: SUIT }} />
@@ -88,30 +86,31 @@ export function AlienBaby({ className, ref, shared = false, walking = true }: Pr
             strokeWidth="1.3"
           />
 
-          {/* Left arm: hand on hip. Outline first, then the sleeve on top. */}
-          <path d="M18 12Q6 20 8 28Q10 35 17 38" stroke="currentColor" strokeWidth="10" strokeLinecap="round" />
-          <path d="M18 12Q6 20 8 28Q10 35 17 38" strokeWidth="6.5" strokeLinecap="round" style={{ stroke: SUIT }} />
-          <circle cx="17" cy="38" r="3.6" stroke="currentColor" strokeWidth="1.6" style={{ fill: SKIN }} />
+          {/* Right arm: hand on hip. Outline first, then the sleeve on top. */}
+          <path d="M54 12Q66 20 64 28Q62 35 55 38" stroke="currentColor" strokeWidth="10" strokeLinecap="round" />
+          <path d="M54 12Q66 20 64 28Q62 35 55 38" strokeWidth="6.5" strokeLinecap="round" style={{ stroke: SUIT }} />
+          <circle cx="55" cy="38" r="3.6" stroke="currentColor" strokeWidth="1.6" style={{ fill: SKIN }} />
 
-          {/* Right arm: beckoning, pointing finger up. Pivots at the shoulder. */}
-          <g className="alien-beckon" style={{ transformOrigin: '54px 13px' }}>
+          {/* Left arm: raised, making a peace sign (V). Pivots at the shoulder. */}
+          <g className="alien-beckon" style={{ transformOrigin: '18px 13px' }}>
             <path
-              d="M54 13L65 23L63 11"
+              d="M18 13L7 23L9 11"
               stroke="currentColor"
               strokeWidth="10"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
-              d="M54 13L65 23L63 11"
+              d="M18 13L7 23L9 11"
               strokeWidth="6.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               style={{ stroke: SUIT }}
             />
-            <path d="M63 9V2" stroke="currentColor" strokeWidth="4.6" strokeLinecap="round" />
-            <path d="M63 9V2" strokeWidth="2.6" strokeLinecap="round" style={{ stroke: SKIN }} />
-            <circle cx="63" cy="10" r="3.6" stroke="currentColor" strokeWidth="1.6" style={{ fill: SKIN }} />
+            {/* Index and middle fingers in a V (outline first, then the skin on top) */}
+            <path d="M10.5 9L13.5 2M7.5 9L4 2" stroke="currentColor" strokeWidth="4.6" strokeLinecap="round" />
+            <path d="M10.5 9L13.5 2M7.5 9L4 2" strokeWidth="2.6" strokeLinecap="round" style={{ stroke: SKIN }} />
+            <circle cx="9" cy="10" r="3.6" stroke="currentColor" strokeWidth="1.6" style={{ fill: SKIN }} />
           </g>
         </g>
       </svg>
