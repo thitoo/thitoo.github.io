@@ -4,7 +4,7 @@ import { AlienHead } from '@/components/AlienHead'
 // Chubby baby alien in a star-print onesie. Body language: head tilted, cheeky smile,
 // one hand on the hip and the other (left) flashing a peace sign (V), as if saying
 // "hey, come take a look". The head is the shared AlienHead (blink, tilt, antennae).
-// Animations live in index.css: .alien-beckon (the baby itself stands still).
+// Animations live in index.css: .alien-beckon and the walk cycle (.alien-walking, .alien-head-bob).
 const SKIN = 'color-mix(in srgb, var(--accent) 22%, var(--surface))'
 const SUIT = 'color-mix(in srgb, var(--accent) 45%, var(--surface))'
 
@@ -22,25 +22,27 @@ type Props = {
   ref?: Ref<HTMLDivElement>
   /** Names the head for the View Transition so it can morph into the scroll-cue head. */
   shared?: boolean
+  /** Legs and head bob while true; the baby stands still when false. */
+  walking?: boolean
 }
 
-export function AlienBaby({ className, ref, shared = false }: Props) {
+export function AlienBaby({ className, ref, shared = false, walking = false }: Props) {
   return (
     <div ref={ref} aria-hidden="true" className={`relative text-accent ${className ?? ''}`}>
-      <div className="relative z-10" style={{ viewTransitionName: shared ? 'alien-head' : undefined }}>
+      <div className={`${walking ? 'alien-head-bob ' : ''}relative z-10`} style={{ viewTransitionName: shared ? 'alien-head' : undefined }}>
         <AlienHead className="block w-full origin-bottom" />
       </div>
 
       <svg
         viewBox="0 -2 72 68"
         fill="none"
-        className="relative mx-auto -mt-[13%] block w-[74%]"
+        className={`${walking ? 'alien-walking ' : ''}relative mx-auto -mt-[13%] block w-[74%]`}
         style={{ filter: 'drop-shadow(0 0 6px var(--glow))' }}
       >
         {/* Ground shadow */}
         <ellipse cx="36" cy="64.5" rx="24" ry="2" fill="currentColor" opacity="0.18" />
 
-        {/* Legs and sneakers */}
+        {/* Legs and sneakers: each swings from the hip while walking */}
         <g className="alien-leg" style={{ transformOrigin: '27.5px 46px' }}>
           <g stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
             <rect x="22" y="44" width="11" height="14" rx="4.5" style={{ fill: SUIT }} />
