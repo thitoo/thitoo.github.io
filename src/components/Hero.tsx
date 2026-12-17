@@ -4,23 +4,26 @@ import { AlienHead } from '@/components/AlienHead'
 import { ScrollChevrons } from '@/components/ScrollChevrons'
 import { SparklesIcon } from '@/components/SparklesIcon'
 import { profile } from '@/data/profile'
-import { useHeadHandoff } from '@/hooks/useHeadHandoff'
+import { useHeroIntro } from '@/hooks/useHeroIntro'
 import { useScrollFade } from '@/hooks/useScrollFade'
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null)
-  // The baby peeks from the right edge, tilted; after 3s its head flies to the scroll-cue head.
-  const landed = useHeadHandoff(3000)
+  const messageRef = useRef<HTMLDivElement>(null)
+  const walkerRef = useRef<HTMLDivElement>(null)
+  // Intro: the greeting is unveiled by the baby alien walking across the screen, then the baby peeks
+  // from the top right corner, and after a hold its head flies to the scroll-cue head.
+  const phase = useHeroIntro(messageRef, walkerRef)
   // The scroll cue fades out as you scroll past the hero and back in when you return.
   const cueRef = useScrollFade<HTMLAnchorElement>(sectionRef)
 
   return (
     <section
       ref={sectionRef}
-      data-phase={landed ? 'done' : 'peek'}
+      data-phase={phase}
       className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl snap-start snap-always flex-col justify-center px-6 pt-10 pb-32 sm:pt-16 sm:pb-40"
     >
-      <div>
+      <div ref={messageRef}>
         <p className="flex items-center gap-1.5 text-sm text-fg">
           <SparklesIcon className="size-5 text-accent" />
           <span className="text-accent">{profile.roleHighlight}</span> {profile.role}
@@ -49,12 +52,27 @@ export function Hero() {
         </div> */}
       </div>
           {/* //  */}
-      {/* The baby alien peeks in from the top right corner of the viewport, from the first paint: it sits
-          half past the right edge. Outside the layout flow, so the greeting keeps the full width. The box is as wide
-          as the viewport (not the centred section) so that "right edge" is the screen's edge, and it
-          clips the half that sticks out so the page never scrolls sideways. */}
+      {/* Walking pose: the baby crosses the screen at mid height, outside the layout flow so the greeting keeps
+          the full width, and walks out of sight past the right edge. */}
+      <div className="pointer-events-none absolute top-10 bottom-32 left-6 z-10 flex items-center sm:top-16 sm:bottom-40">
+        <AlienBaby
+          ref={walkerRef}
+          walking
+          className={`w-40 md:w-56 ${phase === 'walk' ? '' : 'invisible'}`}
+        />
+      </div>
+
+      {/* Peek pose: tilted, half past the top right corner of the viewport. The box is as wide as the
+          viewport (not the centred section) so "right edge" is the screen's edge, and it clips the half
+          that sticks out so the page never scrolls sideways. It slides in when the walk ends and owns the
+          shared head name until the head flies to the scroll cue. */}
       <div className="pointer-events-none absolute top-4 left-1/2 z-10 flex w-screen -translate-x-1/2 justify-end overflow-x-clip sm:top-6">
-        <AlienBaby shared={!landed} className={`w-40 translate-x-1/2 -rotate-15 md:w-56 ${landed ? 'invisible' : ''}`} />
+        <AlienBaby
+          shared={phase === 'peek'}
+          className={`w-40 -rotate-15 transition-[translate,opacity] duration-500 ease-out md:w-56 ${
+            phase === 'peek' ? 'translate-x-1/2 opacity-100' : phase === 'done' ? 'invisible translate-x-1/2' : 'translate-x-full opacity-0'
+          }`}
+        />
       </div>
 
       <a
@@ -66,7 +84,7 @@ export function Hero() {
         {/* Landing spot for the baby alien's head (shared element transition). */}
         <span
           className="block"
-          style={{ viewTransitionName: landed ? 'alien-head' : undefined, visibility: landed ? 'visible' : 'hidden' }}
+          style={{ viewTransitionName: phase === 'done' ? 'alien-head' : undefined, visibility: phase === 'done' ? 'visible' : 'hidden' }}
         >
           <AlienHead className="h-12 w-auto" />
         </span>

@@ -178,6 +178,61 @@ body::before {
   animation: beckon 2.4s ease-in-out infinite;
 }
 
+/* Walk cycle: a bouncy trot. Legs swing from the hip, the body leans toward the
+   direction of travel and hops on every step, and the head bobs along. */
+@keyframes step {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes trot {
+  0%,
+  100% {
+    transform: rotate(1deg) translateY(0);
+  }
+  25%,
+  75% {
+    transform: rotate(4deg) translateY(-6px);
+  }
+  50% {
+    transform: rotate(7deg) translateY(0);
+  }
+}
+
+@keyframes head-bob {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25%,
+  75% {
+    transform: translateY(-3%) rotate(2deg);
+  }
+}
+
+.alien-walking {
+  transform-origin: 50% 100%;
+  animation: trot 0.55s ease-in-out infinite;
+}
+
+.alien-walking .alien-leg {
+  animation: step 0.55s ease-in-out infinite;
+}
+
+.alien-walking .alien-leg-r {
+  animation-delay: -0.275s;
+}
+
+.alien-head-bob {
+  animation: head-bob 0.55s ease-in-out infinite;
+}
+
 /* Scroll-cue label and chevrons show up after the alien head lands. */
 .cue-extra {
   opacity: 0;
