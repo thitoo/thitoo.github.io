@@ -95,10 +95,7 @@ html {
   /* The baby alien peeks past the right viewport edge. Clip on the root too: on phones and tablets
      the body alone is not enough, and the page would widen and scroll sideways. */
   /* overflow-x: clip; */
-  scroll-behavior: smooth;
-  /* Page-by-page scrolling: every section is one screen and snaps into place below the sticky header. */
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: 3.5rem;
+  /* Paging (snap, smooth scroll) lives on the .spa-scroll element, not on the window. */
 }
 
 body {
@@ -308,5 +305,98 @@ body::before {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none;
+  }
+}
+
+/* Single page layout: one full-viewport scroller, one page per screen. */
+.spa-scroll {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.spa-scroll::-webkit-scrollbar {
+  display: none;
+}
+.sec {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Rise-in: marked children animate in when their page becomes visible. The resting look is the
+   element's own style, so nothing stays hidden if scripting fails. */
+.sec.seen .rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.sec.seen .r1 { animation-delay: 0.05s; }
+.sec.seen .r2 { animation-delay: 0.12s; }
+.sec.seen .r3 { animation-delay: 0.2s; }
+.sec.seen .r4 { animation-delay: 0.28s; }
+.sec.seen .r5 { animation-delay: 0.36s; }
+.sec.seen .r6 { animation-delay: 0.44s; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Back-to-top alien head: slides up from below the corner from page 3 onward. */
+.top-btn {
+  transform: translateY(160%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease,
+    visibility 0s linear 0.55s;
+}
+.top-btn.top-on {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease,
+    visibility 0s;
+}
+.top-head {
+  display: block;
+  transition: transform 0.2s ease;
+}
+.top-btn:hover .top-head {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 640px) {
+  .hide-sm {
+    display: none !important;
+  }
+  .sec {
+    padding-top: 80px !important;
+    padding-bottom: 96px !important;
+  }
+  .hero-sec {
+    padding-bottom: 140px !important;
+  }
+  .hero-stack {
+    gap: 14px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spa-scroll {
+    scroll-behavior: auto;
+  }
+  .sec.seen .rise {
+    animation: none;
+  }
+  .top-btn,
+  .top-btn.top-on {
+    transition: none;
   }
 }
