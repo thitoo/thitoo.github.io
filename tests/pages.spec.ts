@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { PAGE_IDS } from './helpers'
+import { missions } from '../src/data/profile'
 
 const isDesktop = (name: string) => name === 'desktop'
 
@@ -21,9 +22,9 @@ test.describe('page content', () => {
     await expect(page.getByRole('heading', { name: /Got a mission\?/ })).toBeAttached()
   })
 
-  test('shows 4 missions, 4 path stops and 4 logs', async ({ page }) => {
+  test('shows every mission, 4 path stops and 4 logs', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('#missions article')).toHaveCount(4)
+    await expect(page.locator('#missions article')).toHaveCount(missions.length)
     await expect(page.locator('#path li')).toHaveCount(4)
     await expect(page.locator('#logs li')).toHaveCount(4)
     await expect(page.locator('#toolkit article')).toHaveCount(3)

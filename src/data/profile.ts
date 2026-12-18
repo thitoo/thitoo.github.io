@@ -1,179 +1,363 @@
 // Edit this file to update the site content.
-export type MissionStatus = 'live' | 'building' | 'planned'
+export type MissionStatus = "live" | "building" | "planned";
 
 export interface Mission {
   /** Shown as "mission 01 · web". */
-  kind: string
-  status: MissionStatus
-  title: string
-  description: string
-  tags: string[]
+  kind: string;
+  status: MissionStatus;
+  title: string;
+  description: string;
+  tags: string[];
+  /** Path under public/, e.g. "/logos/better.svg". Square or near-square works best. Omit for no logo. */
+  logo?: string;
   /** Links are only rendered when set, so there are no dead buttons. */
-  caseStudy?: string
-  live?: string
+  caseStudy?: string;
+  /** One or more live links, e.g. a web app and a store listing. Each renders as "live · label". */
+  live?: MissionLink[];
+}
+
+export interface MissionLink {
+  /** Shown after "live", e.g. "web" or "mobile". */
+  label: string;
+  href: string;
 }
 
 export interface PathStop {
-  label: string
-  period: string
-  title: string
-  org: string
-  summary: string
+  label: string;
+  period: string;
+  title: string;
+  org: string;
+  summary: string;
 }
 
 export interface LogEntry {
-  number: string
-  title: string
-  tag: string
-  date: string
-  href?: string
+  number: string;
+  title: string;
+  tag: string;
+  date: string;
+  href?: string;
 }
 
 export const profile = {
-  name: 'Thit Oo',
-  roleHighlight: 'AI-Augmented',
-  role: 'Software Engineer',
+  name: "Thit Oo",
+  roleHighlight: "AI-Augmented",
+  role: "Software Engineer",
   tagline:
-    'I began my career engineering Native Android apps,learning firsthand how every millisecond and megabyte affects real users. That foundation carried me into React, React Native, and modular web frontends, and today guides my current mission: building resilient APIs and microservices with Go and AWS. I build with AI, think first, and obsess over clean architecture and intuitive UX.',
-  motto: 'Native Android roots. Cross-platform and web reach. Cloud-native future.',
+    "I began my career engineering Native Android apps,learning firsthand how every millisecond and megabyte affects real users. That foundation carried me into React, React Native, and modular web frontends, and today guides my current mission: building resilient APIs and microservices with Go and AWS. I build with AI, think first, and obsess over clean architecture and intuitive UX.",
+  motto:
+    "Native Android roots. Cross-platform and web reach. AI-Augmented Fullstack Engineer in-progress.",
   // One string per paragraph.
   about: [
-    'Senior web and mobile engineer with 8+ years of experience building high-reliability apps with React, React Native, Next.js, TypeScript and native Android.',
-    'I pair clean architecture with AI-augmented development: AI tooling helps me refactor faster, expand test coverage and keep technical debt low, without trading away code quality. I care about UX and UI, so what I ship is not only correct but also clear and pleasant to use.',
+    "Senior software engineer with 8+ years of experience building high-reliability apps with React, React Native, Next.js, TypeScript, Go and Native Android.",
+    "I pair clean architecture with AI-augmented development: AI tooling helps me refactor faster, expand test coverage and keep technical debt low, without trading away code quality. I care about UX and UI, so what I ship is not only correct but also clear and pleasant to use.",
   ],
   skills: [
-    'TypeScript',
-    'JavaScript',
-    'Java',
-    'Golang',
-    'React',
-    'Native Android',
-    'React Native',
-    'Next.js',
-    'Node.js',
-    'Laravel',
-    'PostgreSQL',
-    'CI/CD',
+    "TypeScript",
+    "JavaScript",
+    "Java",
+    "Golang",
+    "React",
+    "Native Android",
+    "React Native",
+    "Next.js",
+    "Node.js",
+    "Laravel",
+    "PostgreSQL",
+    "CI/CD",
   ],
 
   // Day-to-day engineering tools.
   tools: [
-    'Claude Cowork',
-    'Claude Design',
-    'Claude Code',
-    'Vite',
-    'Playwright',
-    'Tailwind',
-    'GitHub Actions',
-    'SonarQube',
-    'Snyk',
-    'Sentry',
-    'Firebase',
-    'Revopush (OTA)',
-    'Talsec (Mobile Security)',
-    'Fastlane',
-    'Amplitude',
-    'CleverTap'
+    "Claude Cowork",
+    "Claude Design",
+    "Claude Code",
+    "Vite",
+    "Playwright",
+    "Tailwind",
+    "MUI",
+    "GitHub Actions",
+    "SonarQube",
+    "Snyk",
+    "Sentry",
+    "Firebase",
+    "Revopush (OTA)",
+    "Talsec (Mobile Security)",
+    "Fastlane (Mobile CI/CD)",
+    "Amplitude",
+    "CleverTap",
   ],
   links: {
-    github: 'https://github.com/thitoo',
-    email: '',
-    linkedin: '',
+    github: "https://github.com/thitoo",
+    email: "",
+    linkedin: "",
   },
-}
+};
 
 // How I work (page 3).
 export const toolkit = {
-  intro: 'Engineering with product sense: build it right, check that it worked, and keep the team shipping.',
+  intro:
+    "Engineering with product sense: build it right, check that it worked, and keep the team shipping.",
   cards: [
     {
-      icon: 'code',
-      title: 'Build',
-      text: 'Native Android, React Native and web frontends, now extending into Go and AWS services.',
+      icon: "code",
+      title: "Build",
+      text: "Native Android, React Native and web frontends, now extending into Go and AWS services.",
     },
     {
-      icon: 'chart',
-      title: 'Measure',
-      text: 'Instrument what ships with Amplitude, CleverTap and Sentry, so the next decision follows real usage.',
+      icon: "chart",
+      title: "Measure",
+      text: "Instrument what ships with Amplitude, CleverTap, Sentry, Snyx, Talsec and Sonarqube, so the next decision follows real usage.",
     },
     {
-      icon: 'users',
-      title: 'Deliver',
-      text: 'Run Scrum with product, BA, design, QA and engineering, turning requirements into sprints that ship.',
+      icon: "users",
+      title: "Deliver",
+      text: "Run Scrum with product, BA, design, QA and engineering, turning requirements into sprints that ship.",
     },
   ],
-} as const
+} as const;
 
 // Missions (page 4). Entries in [BRACKETS] are placeholders from the design: replace them with real content.
 export const missions: Mission[] = [
   {
-    kind: 'web',
-    status: 'live',
-    title: 'thitoo.github.io',
+    kind: "Fullstack web app",
+    status: "building",
+    title: "Ecommerce & Delivery Platform",
     description:
-      'This site: a themed personal portfolio with an animated alien, light and dark modes, and privacy-friendly analytics.',
-    tags: ['Vite', 'Tailwind', 'Umami'],
-    live: 'https://thitoo.github.io',
+      "In progress: my own idea, built end to end with Claude AI to see how far it can go, and aimed at real work usage rather than a demo.",
+    tags: [
+      "Claude",
+      "Laravel",
+      "Inertia",
+      "Go",
+      "PostgreSQL",
+      "Typescript",
+      "React",
+      "Vite",
+      "Tailwind & shadcn",
+    ],
   },
   {
-    kind: 'mobile',
-    status: 'building',
-    title: '[PROJECT NAME]',
-    description: '[One line: the problem, what you built, and the result.]',
-    tags: ['[STACK]', '[STACK]'],
+    kind: "web & mobile",
+    status: "building",
+    title: "Better",
+    description:
+      "Better is one-stop digital financial services app for Myanmar, and it's desireable product for Buy Now Pay Later (BNPL) & Loans for consumer.",
+    tags: [
+      "Claude",
+      "Typescript",
+      "React",
+      "React native",
+      "Nextjs",
+      "Tailwind & shadcn",
+      "Microservices backend",
+    ],
   },
   {
-    kind: 'backend',
-    status: 'building',
-    title: '[PROJECT NAME]',
-    description: '[One line: the problem, what you built, and the result.]',
-    tags: ['[STACK]', '[STACK]'],
+    kind: "web",
+    status: "live",
+    title: "thitoo.github.io",
+    description:
+      "This site: a themed personal portfolio with an animated alien, light and dark modes, and privacy-friendly analytics.",
+    tags: ["Claude", "Typescript", "React", "Vite", "Tailwind", "Umami"],
+    live: [{ label: "web", href: "https://thitoo.github.io" }],
   },
   {
-    kind: 'ai tooling',
-    status: 'planned',
-    title: '[PROJECT NAME]',
-    description: '[One line: the problem, what you built, and the result.]',
-    tags: ['[STACK]', '[STACK]'],
+    kind: "web & mobile",
+    status: "live",
+    title: "PLUS+",
+    description:
+      "PLUS+ is an innovative employee benefit financing platform designed to enhance financial well-being and satisfaction among employees of partnered organizations in Myanmar. It enables workers to access lifestyle products and services through an affordable lease-to-buy program with flexible monthly repayments deducted directly from their salary.",
+    tags: [
+      "Javascript",
+      "Typescript",
+      "React",
+      "React Native",
+      "React Navigation",
+      "Next.js",
+      "Redux",
+      "Fastlane",
+      "Talsec",
+      "Revopush",
+      "Amplitude",
+      "CleverTap",
+      "Firebase",
+      "Reanimated",
+    ],
+    live: [
+      {
+        label: "android",
+        href: "https://play.google.com/store/apps/details?id=com.yomafleet.plus",
+      },
+      {
+        label: "ios",
+        href: "https://apps.apple.com/us/app/plus-app/id6451835304",
+      }
+    ],
   },
-]
+  {
+    kind: "mobile",
+    status: "live",
+    title: "CAR SHARE",
+    description:
+      "Car Share is a self-drive, keyless, cashless car-sharing service and one of Myanmar’s most advanced mobility solutions. Designed for modern, on-demand transportation, it enables users to reserve, access, and drive vehicles without the need for traditional car rental procedures.",
+    tags: [
+      "Javascript",
+      "Typescript",
+      "React",
+      "React Native",
+      "React Navigation",
+      "Next.js",
+      "Redux",
+      "BLE",
+      "Beacon",
+      "Fastlane",
+      "Talsec",
+      "Revopush",
+      "Amplitude",
+      "Firebase",
+      "Reanimated",
+    ],
+    live: [
+      {
+        label: "android",
+        href: "https://play.google.com/store/apps/details?id=com.yomafleet.carshare",
+      },
+      {
+        label: "ios",
+        href: "https://apps.apple.com/us/app/yoma-car-share/id1607268398",
+      }
+    ],
+  },
+  {
+    kind: "mobile",
+    status: "live",
+    title: "DRIVER",
+    description:
+      "Car Share Driver App is required for Extra Drivers to access the Yoma Car Share car that has been reserved by a Yoma Car Share member on the Car Share App. For login and reservation details, please contact the respective Car Share member who authorized the Extra Driver access.",
+    tags: [
+      "Javascript",
+      "Typescript",
+      "React",
+      "React Native",
+      "React Navigation",
+      "Next.js",
+      "Redux",
+      "BLE",
+      "Beacon",
+      "Fastlane",
+      "Talsec",
+      "Revopush",
+      "Amplitude",
+      "Firebase",
+      "Reanimated",
+    ],
+    live: [
+      {
+        label: "android",
+        href: "https://play.google.com/store/apps/details?id=com.yomafleet.carsharedriver",
+      },
+      {
+        label: "ios",
+        href: "https://apps.apple.com/us/app/yoma-car-share-driver/id1633961520",
+      }
+    ],
+  },
+  {
+    kind: "web & mobile",
+    status: "live",
+    title: "DIETIS",
+    description:
+      "Dietis is a patient-facing mobile application built to connect individuals managing chronic conditions or dietary goals directly with their dietitians and physicians.",
+    tags: ["Typescript", "React", "React Native", "NextJs", "UX/UI", "Design"],
+    live: [
+      {
+        label: "mobile",
+        href: "https://play.google.com/store/apps/details?id=fr.dietis.patient",
+      },
+      { label: "web", href: "https://dietis.fr" },
+    ],
+  },
+  {
+    kind: "mobile",
+    status: "live",
+    title: "Actxa",
+    description:
+      "Actxa is one of the fitness application wihich is using actxa device. Retrieve fitness data using bluetooth connection. The application can see fitness, workout, weight record for daily.",
+    tags: [
+      "Java",
+      "Native Android",
+      "Bluetooth",
+      "Chart",
+      "Map",
+      "Notification",
+      "API Integration",
+    ],
+    live: [
+      {
+        label: "mobile",
+        href: "https://play.google.com/store/apps/details?id=com.actxa.actxa",
+      },
+    ],
+  },
+];
 
 // Flight path (page 5). Newest first. Entries in [BRACKETS] are placeholders from the design.
 export const path: PathStop[] = [
   {
-    label: 'current mission',
-    period: '[YYYY] → now',
-    title: 'Backend & cloud engineering',
-    org: '[COMPANY / PERSONAL]',
-    summary: 'Building resilient APIs and microservices with Go and AWS.',
+    label: "current mission",
+    period: "[YYYY] → now",
+    title: "Backend & cloud engineering",
+    org: "[COMPANY / PERSONAL]",
+    summary: "Building resilient APIs and microservices with Go and AWS.",
   },
   {
-    label: 'ground control',
-    period: '[YYYY] → now',
-    title: 'Scrum Master & Project Manager',
-    org: '[COMPANY]',
-    summary: 'Running Scrum for product, BA, design, QA and engineering teams.',
+    label: "ground control",
+    period: "[YYYY] → now",
+    title: "Scrum Master & Project Manager",
+    org: "[COMPANY]",
+    summary: "Running Scrum for product, BA, design, QA and engineering teams.",
   },
   {
-    label: 'cross-platform orbit',
-    period: '[YYYY] → [YYYY]',
-    title: 'Senior Web & Mobile Engineer',
-    org: '[COMPANY]',
-    summary: 'React, React Native, Next.js and TypeScript at high reliability.',
+    label: "cross-platform orbit",
+    period: "[YYYY] → [YYYY]",
+    title: "Senior Web & Mobile Engineer",
+    org: "[COMPANY]",
+    summary: "React, React Native, Next.js and TypeScript at high reliability.",
   },
   {
-    label: 'launch pad',
-    period: '[YYYY] → [YYYY]',
-    title: 'Native Android Engineer',
-    org: '[COMPANY]',
-    summary: 'Native Android in Java, where every millisecond and megabyte counts.',
+    label: "launch pad",
+    period: "[YYYY] → [YYYY]",
+    title: "Native Android Engineer",
+    org: "[COMPANY]",
+    summary:
+      "Native Android in Java, where every millisecond and megabyte counts.",
   },
-]
+];
 
 // Captain's log (page 6). Dates in [BRACKETS] are placeholders from the design.
 export const logs: LogEntry[] = [
-  { number: '006', title: 'Learning Go from scratch as a frontend engineer', tag: '#golang', date: '[DATE]' },
-  { number: '005', title: 'AI-augmented refactoring without trading away code quality', tag: '#ai-dev', date: '[DATE]' },
-  { number: '004', title: 'What sprint reviews taught me about product thinking', tag: '#product', date: '[DATE]' },
-  { number: '003', title: 'Native Android lessons that still shape my React Native work', tag: '#mobile', date: '[DATE]' },
-]
+  {
+    number: "006",
+    title: "Learning Go from scratch as a frontend engineer",
+    tag: "#golang",
+    date: "[DATE]",
+  },
+  {
+    number: "005",
+    title: "AI-augmented refactoring without trading away code quality",
+    tag: "#ai-dev",
+    date: "[DATE]",
+  },
+  {
+    number: "004",
+    title: "What sprint reviews taught me about product thinking",
+    tag: "#product",
+    date: "[DATE]",
+  },
+  {
+    number: "003",
+    title: "Native Android lessons that still shape my React Native work",
+    tag: "#mobile",
+    date: "[DATE]",
+  },
+];
