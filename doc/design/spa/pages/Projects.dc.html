@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,700&amp;display=swap">
+<style>
+body{margin:0}
+.t-dark{--bg:#04080a;--surface:#0a1511;--line:#14402a;--line2:#1d5c3a;--fg:#d6f7e3;--muted:#a9d3bd;--accent:#39ff88;--on-accent:#04110a;--glow:rgba(57,255,136,0.35);--halo:rgba(57,255,136,0.08);--ring:rgba(57,255,136,0.15);--fill22:#144829;--fill45:#1f7e47;--card:rgba(10,21,17,0.78);--inset:rgba(4,8,10,0.6);--slot:#0c1d15;--hdr:rgba(4,8,10,0.82);--ftr:rgba(4,8,10,0.7);--band:linear-gradient(135deg,rgba(20,72,41,0.55),rgba(10,21,17,0.85));--ph:#7fa592;--building:#f5b46a;--planned:#9fb8ff;--sky-opacity:0.55;--sky-filter:none;color-scheme:dark}
+.t-light{--bg:#f1faf5;--surface:#ffffff;--line:#b7dfc7;--line2:#8fcfae;--fg:#0b1f15;--muted:#2b4639;--accent:#047857;--on-accent:#ffffff;--glow:rgba(4,160,110,0.3);--halo:rgba(4,120,87,0.08);--ring:rgba(4,120,87,0.15);--fill22:#c8e1da;--fill45:#8ec2b3;--card:rgba(255,255,255,0.8);--inset:rgba(241,250,245,0.9);--slot:#e2f1e9;--hdr:rgba(241,250,245,0.82);--ftr:rgba(241,250,245,0.75);--band:linear-gradient(135deg,rgba(4,120,87,0.12),rgba(255,255,255,0.9));--ph:#5f7f70;--building:#b45309;--planned:#3b5bdb;--sky-opacity:0.3;--sky-filter:brightness(0) sepia(1) hue-rotate(110deg) saturate(2.5);color-scheme:light}
+a{color:var(--accent)}a:hover{color:var(--fg)}
+.lnk:hover{color:var(--accent) !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+::placeholder{color:var(--ph)}
+.sky-stars{filter:var(--sky-filter);opacity:var(--sky-opacity)}
+.sky{background:
+ radial-gradient(ellipse 70% 520px at 50% 0, rgba(57,255,136,0.17), transparent 70%),
+ radial-gradient(ellipse 45% 700px at 100% 30%, rgba(50,110,230,0.15), transparent 70%),
+ radial-gradient(ellipse 50% 700px at 0 75%, rgba(230,120,50,0.13), transparent 70%),
+ radial-gradient(ellipse 60% 800px at 70% 90%, rgba(140,70,220,0.10), transparent 70%)}
+.t-light .sky{background:
+ radial-gradient(ellipse 70% 520px at 50% 0, rgba(4,160,110,0.14), transparent 70%),
+ radial-gradient(ellipse 45% 700px at 100% 30%, rgba(70,130,240,0.24), transparent 70%),
+ radial-gradient(ellipse 50% 700px at 0 75%, rgba(240,140,60,0.26), transparent 70%),
+ radial-gradient(ellipse 60% 800px at 70% 90%, rgba(160,90,230,0.14), transparent 70%)}
+.nav-menu{display:none}
+@media (max-width: 640px){.nav-links{display:none !important}.nav-menu{display:inline-flex !important}}
+@media (min-width: 641px){.nav-panel{display:none !important}}
+.alien-tilt{animation:tilt 5s ease-in-out infinite;transform-origin:50% 100%}
+.blink{animation:blink 4s ease-in-out infinite}
+.ant{animation:sway 3.2s ease-in-out infinite}
+.ant2{animation-delay:-1.1s}
+.beckon{animation:beckon 2.4s ease-in-out infinite}
+.trot{animation:trot .55s ease-in-out infinite;transform-origin:50% 100%}
+.leg{animation:step .55s ease-in-out infinite}
+.leg-r{animation-delay:-.275s}
+.head-bob{animation:head-bob .55s ease-in-out infinite}
+.chev{animation:cascade 1.6s ease-in-out infinite}
+.chev2{animation-delay:.25s}
+.caret{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+.hero-walk{animation:hero-walk 5.06s linear 0s 1 backwards}
+.hero-reveal{animation:hero-reveal 3.72s linear .44s 1 backwards}
+.hero-peek{animation:hero-peek 3s linear 5.06s 1 none}
+.hero-fly{animation:hero-fly 1.1s cubic-bezier(.65,0,.25,1) 8.06s 1 both}
+.hero-cue{animation:hero-cue .6s ease 8.96s 1 both}
+@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes beckon{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes step{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
+@keyframes trot{0%,100%{transform:rotate(1deg) translateY(0)}25%,75%{transform:rotate(4deg) translateY(-6px)}50%{transform:rotate(7deg) translateY(0)}}
+@keyframes head-bob{0%,50%,100%{transform:translateY(0) rotate(0)}25%,75%{transform:translateY(-3%) rotate(2deg)}}
+@keyframes cascade{0%,100%{opacity:.15;transform:translateY(-2px)}50%{opacity:1;transform:translateY(2px)}}
+@keyframes pulse{50%{opacity:.5}}
+@keyframes hero-walk{0%{left:24px;opacity:0;visibility:visible}4%{opacity:1}100%{left:100%;opacity:1;visibility:visible}}
+@keyframes hero-reveal{from{clip-path:inset(-50px calc(100% + 50px) -50px -50px)}to{clip-path:inset(-50px -50px -50px -50px)}}
+@keyframes hero-peek{0%{visibility:visible;opacity:0;transform:translateX(100%) rotate(-15deg);animation-timing-function:cubic-bezier(0,0,.2,1)}16.7%{visibility:visible;opacity:1;transform:translateX(50%) rotate(-15deg)}100%{visibility:visible;opacity:1;transform:translateX(50%) rotate(-15deg)}}
+@keyframes hero-fly{from{visibility:hidden;left:calc(100% - 128px);top:18px;width:224px;transform:rotate(-15deg)}to{visibility:visible;left:calc(50% - 24px);top:calc(100% - 118px);width:48px;transform:rotate(0)}}
+@keyframes hero-fly-sm{from{visibility:hidden;left:calc(100% - 92px);top:18px;width:160px;transform:rotate(-15deg)}to{visibility:visible;left:calc(50% - 24px);top:calc(100% - 118px);width:48px;transform:rotate(0)}}
+@keyframes hero-cue{from{opacity:0}to{opacity:1}}
+@media (max-width: 767px){.alien-w{width:160px !important}.hero-walk{top:calc(50% - 170px) !important}.hero-fly{animation-name:hero-fly-sm}}
+@media (prefers-reduced-motion: reduce){.alien-tilt,.blink,.ant,.beckon,.trot,.leg,.head-bob,.chev,.caret,.hero-walk,.hero-reveal,.hero-peek,.hero-fly,.hero-cue{animation:none}}
+</style>
+</helmet>
+<div class="{{ themeClass }}" style="position: relative; width: 100%; min-height: 100%; background: var(--bg); color: var(--fg); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'JetBrains Mono', monospace; font-size: 16px; line-height: 1.6; overflow-x: clip">
+<div class="sky" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div class="stars sky-stars" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"></div>
+<div class="stars2 sky-stars" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"></div>
+<svg class="sky-stars" viewBox="0 0 64 64" aria-hidden="true" style="position: absolute; left: 8%; top: 130px; width: 56px; height: 56px; pointer-events: none"><g opacity="0.5"><path d="M32 0L33 31L64 32L33 33L32 64L31 33L0 32L31 31Z" fill="#ffffff" opacity="0.55"></path><circle cx="32" cy="32" r="7" fill="#ffffff" opacity="0.08"></circle><circle cx="32" cy="32" r="1.8" fill="#ffffff"></circle></g></svg>
+<svg class="sky-stars" viewBox="0 0 64 64" aria-hidden="true" style="position: absolute; left: 70%; top: 90px; width: 44px; height: 44px; pointer-events: none"><g opacity="0.45"><path d="M32 0L33 31L64 32L33 33L32 64L31 33L0 32L31 31Z" fill="#ffffff" opacity="0.55"></path><circle cx="32" cy="32" r="7" fill="#ffffff" opacity="0.08"></circle><circle cx="32" cy="32" r="1.8" fill="#ffffff"></circle></g></svg>
+<svg class="sky-stars" viewBox="0 0 64 64" aria-hidden="true" style="position: absolute; left: 90%; top: 360px; width: 60px; height: 60px; pointer-events: none"><g opacity="0.4"><path d="M32 0L33 31L64 32L33 33L32 64L31 33L0 32L31 31Z" fill="#ffffff" opacity="0.55"></path><circle cx="32" cy="32" r="7" fill="#ffffff" opacity="0.08"></circle><circle cx="32" cy="32" r="1.8" fill="#ffffff"></circle></g></svg>
+<svg class="sky-stars" viewBox="0 0 64 64" aria-hidden="true" style="position: absolute; left: 3%; top: 900px; width: 44px; height: 44px; pointer-events: none"><g opacity="0.35"><path d="M32 0L33 31L64 32L33 33L32 64L31 33L0 32L31 31Z" fill="#ffffff" opacity="0.55"></path><circle cx="32" cy="32" r="7" fill="#ffffff" opacity="0.08"></circle><circle cx="32" cy="32" r="1.8" fill="#ffffff"></circle></g></svg>
+<svg class="sky-stars" viewBox="0 0 64 64" aria-hidden="true" style="position: absolute; left: 95%; top: 1300px; width: 48px; height: 48px; pointer-events: none"><g opacity="0.35"><path d="M32 0L33 31L64 32L33 33L32 64L31 33L0 32L31 31Z" fill="#ffffff" opacity="0.55"></path><circle cx="32" cy="32" r="7" fill="#ffffff" opacity="0.08"></circle><circle cx="32" cy="32" r="1.8" fill="#ffffff"></circle></g></svg>
+<div style="position: relative; z-index: 1">
+<header style="position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--hdr); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px)">
+<nav aria-label="Main" style="max-width: {{ L.navmax }}; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; min-height: 56px; padding-top: 6px; padding-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 4px 24px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--accent); font-weight: 700; font-size: 16px; text-decoration: none"><span class="alien-tilt" style="display: block; flex: none"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display: block; width: 32px; height: 32px; color: var(--accent); overflow: visible; filter: drop-shadow(0 0 6px var(--glow))">
+<g class="ant" style="transform-origin: 24px 14px"><path d="M24 14C23 9 20 6 17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="16" cy="4.5" r="3" fill="currentColor"></circle></g>
+<g class="ant ant2" style="transform-origin: 40px 14px"><path d="M40 14c1-5 4-8 7-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="48" cy="4.5" r="3" fill="currentColor"></circle></g>
+<path d="M32 11C14 11 5 23 5 36c0 12 11 20 27 20s27-8 27-20c0-13-9-25-27-25Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="fill: var(--fill22)"></path>
+<ellipse cx="11.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<ellipse cx="52.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<g class="blink" style="transform-origin: 21px 36px">
+<ellipse cx="21" cy="36" rx="9" ry="10.5" transform="rotate(14 21 36)" fill="#06150e"></ellipse>
+<circle cx="18" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="24" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<g class="blink" style="transform-origin: 43px 36px">
+<ellipse cx="43" cy="36" rx="9" ry="10.5" transform="rotate(-14 43 36)" fill="#06150e"></ellipse>
+<circle cx="40" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="46" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<path d="M30.5 44h.01M33.5 44h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+<path d="M28 49q4 3 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+</svg></span>Thit Oo</a>
+<div style="display: flex; align-items: center; gap: 0 2px">
+<div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px">
+<a href="Main.dc.html" class="lnk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--muted); text-decoration: none">home</a><a href="Projects.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 7px; text-decoration-thickness: 2px">projects</a><a href="Experience.dc.html" class="lnk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--muted); text-decoration: none">experience</a><a href="Logs.dc.html" class="lnk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--muted); text-decoration: none">logs</a><a href="Contact.dc.html" class="lnk" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--muted); text-decoration: none">contact</a>
+</div>
+<button type="button" onClick="{{ toggleTheme }}" aria-label="{{ toggleAria }}" style="display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--accent); font-size: 12px"><sc-if value="{{ isDark }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>light</sc-if><sc-if value="{{ isLight }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>dark</sc-if></span></button>
+<button type="button" class="nav-menu" onClick="{{ toggleMenu }}" aria-expanded="{{ menuAria }}" aria-label="Open menu" style="align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: 4px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--accent); cursor: pointer"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg></button>
+</div>
+</nav>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div class="nav-panel" style="max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-bottom: 12px; display: flex; flex-direction: column"><a href="Main.dc.html" class="lnk" style="display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line)">./home</a><a href="Projects.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line)">./projects</a><a href="Experience.dc.html" class="lnk" style="display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line)">./experience</a><a href="Logs.dc.html" class="lnk" style="display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line)">./logs</a><a href="Contact.dc.html" class="lnk" style="display: flex; align-items: center; min-height: 48px; font-size: 16px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line)">./contact</a></div>
+</sc-if>
+</header>
+<main style="display: flex; flex-direction: {{ L.dir }}; align-items: {{ L.align }}; justify-content: center; gap: {{ L.gap }}">
+<div style="flex: {{ L.col }}; min-width: 0; overflow-x: clip; padding-top: {{ L.bpad0 }}">
+<section style="max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 96px; padding-bottom: 48px">
+<p style="margin: 0 0 16px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--accent)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex: none"><path d="M10 2c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7Z"></path><path d="M19 14c.3 2.3 1.2 3.2 3.5 3.5-2.3.3-3.2 1.2-3.5 3.5-.3-2.3-1.2-3.2-3.5-3.5 2.3-.3 3.2-1.2 3.5-3.5Z"></path></svg>// missions</p>
+<h1 style="margin: 0; font-size: clamp(32px, 3.4vw, 48px); line-height: 1.12; font-weight: 700; color: var(--fg)">Side missions<span class="caret" style="color: var(--accent)">_</span></h1>
+<p style="margin: 20px 0 0; max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--muted)">Personal builds where I take an idea from problem to shipped product: think it through, build it clean, and measure whether it worked.</p>
+<div role="group" aria-label="Filter missions" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ f.border }}; background: {{ f.bg }}; color: {{ f.fg }}; font: inherit; font-size: 14px; cursor: pointer">{{ f.label }}</button>
+</sc-for>
+</div>
+</section><section aria-label="Missions" style="max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 8px; padding-bottom: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-if value="{{ showC1 }}" hint-placeholder-val="{{ true }}">
+<article style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 9; background: var(--slot); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px">Screenshot of thitoo.github.io</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px"><div style="display: flex; align-items: center; gap: 10px; color: var(--muted)"><div role="img" aria-label="thitoo.github.io logo" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); display: flex; align-items: center; justify-content: center"><span class="alien-tilt" style="display: block; width: 28px"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; color: var(--accent); overflow: visible; filter: drop-shadow(0 0 6px var(--glow))">
+<g class="ant" style="transform-origin: 24px 14px"><path d="M24 14C23 9 20 6 17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="16" cy="4.5" r="3" fill="currentColor"></circle></g>
+<g class="ant ant2" style="transform-origin: 40px 14px"><path d="M40 14c1-5 4-8 7-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="48" cy="4.5" r="3" fill="currentColor"></circle></g>
+<path d="M32 11C14 11 5 23 5 36c0 12 11 20 27 20s27-8 27-20c0-13-9-25-27-25Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="fill: var(--fill22)"></path>
+<ellipse cx="11.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<ellipse cx="52.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<g class="blink" style="transform-origin: 21px 36px">
+<ellipse cx="21" cy="36" rx="9" ry="10.5" transform="rotate(14 21 36)" fill="#06150e"></ellipse>
+<circle cx="18" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="24" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<g class="blink" style="transform-origin: 43px 36px">
+<ellipse cx="43" cy="36" rx="9" ry="10.5" transform="rotate(-14 43 36)" fill="#06150e"></ellipse>
+<circle cx="40" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="46" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<path d="M30.5 44h.01M33.5 44h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+<path d="M28 49q4 3 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+</svg></span></div>mission 01 · web</div><span style="display: inline-flex; align-items: center; gap: 6px; color: var(--accent)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent)"></span>live</span></div>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; color: var(--fg)">thitoo.github.io</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">This site: a themed personal portfolio with an animated alien, light and dark modes, and privacy-friendly analytics.</p>
+<ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none"><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">Vite</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">Tailwind</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">Umami</li></ul>
+<div style="margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 0 24px"><a href="CaseStudy.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">case study<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a href="https://thitoo.github.io" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">live<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a><a href="https://github.com/thitoo" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">code<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a></div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ showC2 }}" hint-placeholder-val="{{ true }}">
+<article style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 9; background: var(--slot); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px">Project screenshot</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px"><div style="display: flex; align-items: center; gap: 10px; color: var(--muted)"><div data-picture-slot="contain" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: var(--slot); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted)">Logo</div>mission 02 · mobile</div><span style="display: inline-flex; align-items: center; gap: 6px; color: var(--building)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--building); box-shadow: 0 0 8px var(--building)"></span>building</span></div>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; color: var(--fg)">[PROJECT NAME]</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">[One line: the problem, what you built, and the result.]</p>
+<ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none"><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li></ul>
+<div style="margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 0 24px"><a href="CaseStudy.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">case study<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">code<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a></div>
+</div>
+</article>
+</sc-if>
+</div>
+</section>
+</div>
+<div style="flex: {{ L.col }}; min-width: 0; overflow-x: clip; padding-top: {{ L.bpad }}">
+<section aria-label="More missions" style="max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-bottom: 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-if value="{{ showC3 }}" hint-placeholder-val="{{ true }}">
+<article style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 9; background: var(--slot); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px">Project screenshot</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px"><div style="display: flex; align-items: center; gap: 10px; color: var(--muted)"><div data-picture-slot="contain" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: var(--slot); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted)">Logo</div>mission 03 · backend</div><span style="display: inline-flex; align-items: center; gap: 6px; color: var(--building)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--building); box-shadow: 0 0 8px var(--building)"></span>building</span></div>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; color: var(--fg)">[PROJECT NAME]</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">[One line: the problem, what you built, and the result.]</p>
+<ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none"><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li></ul>
+<div style="margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 0 24px"><a href="CaseStudy.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">case study<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">code<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a></div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ showC4 }}" hint-placeholder-val="{{ true }}">
+<article style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden">
+<div data-picture-slot="contain" style="width: 100%; aspect-ratio: 16 / 9; background: var(--slot); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px">Project screenshot</div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px"><div style="display: flex; align-items: center; gap: 10px; color: var(--muted)"><div data-picture-slot="contain" style="width: 40px; height: 40px; flex: none; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: var(--slot); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted)">Logo</div>mission 04 · ai tooling</div><span style="display: inline-flex; align-items: center; gap: 6px; color: var(--planned)"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--planned); box-shadow: 0 0 8px var(--planned)"></span>planned</span></div>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; color: var(--fg)">[PROJECT NAME]</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted)">[One line: the problem, what you built, and the result.]</p>
+<ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none"><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li><li style="padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; line-height: 1.5; color: var(--fg)">[STACK]</li></ul>
+<div style="margin-top: auto; padding-top: 4px; display: flex; flex-wrap: wrap; gap: 0 24px"><a href="CaseStudy.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">case study<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a><a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none">code<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></a></div>
+</div>
+</article>
+</sc-if>
+</div>
+</section><section style="max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-bottom: 96px">
+<div style="background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<div style="display: flex; align-items: center; gap: 16px; flex: 1 1 420px; min-width: 0"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display: block; width: 44px; height: 44px; color: var(--accent); overflow: visible; filter: drop-shadow(0 0 6px var(--glow)); flex: none">
+<g style="transform-origin: 24px 14px"><path d="M24 14C23 9 20 6 17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="16" cy="4.5" r="3" fill="currentColor"></circle></g>
+<g style="transform-origin: 40px 14px"><path d="M40 14c1-5 4-8 7-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="48" cy="4.5" r="3" fill="currentColor"></circle></g>
+<path d="M32 11C14 11 5 23 5 36c0 12 11 20 27 20s27-8 27-20c0-13-9-25-27-25Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="fill: var(--fill22)"></path>
+<ellipse cx="11.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<ellipse cx="52.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<g style="transform-origin: 21px 36px">
+<ellipse cx="21" cy="36" rx="9" ry="10.5" transform="rotate(14 21 36)" fill="#06150e"></ellipse>
+<circle cx="18" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="24" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<g style="transform-origin: 43px 36px">
+<ellipse cx="43" cy="36" rx="9" ry="10.5" transform="rotate(-14 43 36)" fill="#06150e"></ellipse>
+<circle cx="40" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="46" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<path d="M30.5 44h.01M33.5 44h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+<path d="M28 49q4 3 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+</svg><p style="margin: 0; color: var(--muted)">More missions are in the hangar. Follow the build notes as they land.</p></div>
+<a href="Logs.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 8px; background: var(--card); color: var(--accent); border: 1px solid var(--line); font-size: 14px; font-weight: 700; text-decoration: none">Read the logs<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+</div>
+</main>
+<footer style="position: relative; border-top: 1px solid var(--line); background: var(--ftr)">
+<div style="max-width: {{ L.navmax }}; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px">
+<div style="display: flex; align-items: center; gap: 12px"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="display: block; width: 30px; height: 30px; color: var(--accent); overflow: visible; filter: drop-shadow(0 0 6px var(--glow))">
+<g style="transform-origin: 24px 14px"><path d="M24 14C23 9 20 6 17 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="16" cy="4.5" r="3" fill="currentColor"></circle></g>
+<g style="transform-origin: 40px 14px"><path d="M40 14c1-5 4-8 7-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><circle cx="48" cy="4.5" r="3" fill="currentColor"></circle></g>
+<path d="M32 11C14 11 5 23 5 36c0 12 11 20 27 20s27-8 27-20c0-13-9-25-27-25Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="fill: var(--fill22)"></path>
+<ellipse cx="11.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<ellipse cx="52.5" cy="45" rx="4" ry="2.4" fill="currentColor" opacity="0.3"></ellipse>
+<g style="transform-origin: 21px 36px">
+<ellipse cx="21" cy="36" rx="9" ry="10.5" transform="rotate(14 21 36)" fill="#06150e"></ellipse>
+<circle cx="18" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="24" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<g style="transform-origin: 43px 36px">
+<ellipse cx="43" cy="36" rx="9" ry="10.5" transform="rotate(-14 43 36)" fill="#06150e"></ellipse>
+<circle cx="40" cy="31.5" r="3" fill="#ffffff"></circle>
+<circle cx="46" cy="41" r="1.4" fill="#ffffff" opacity="0.8"></circle>
+</g>
+<path d="M30.5 44h.01M33.5 44h.01" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+<path d="M28 49q4 3 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+</svg><div><p style="margin: 0; font-size: 14px; font-weight: 700; color: var(--fg)">Thit Oo</p><p style="margin: 0; font-size: 12px; color: var(--muted)">© 2026 · transmission ends here<span style="color: var(--accent)">_</span></p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 8px; font-size: 14px">
+<a href="https://github.com/thitoo" class="lnk" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; color: var(--muted); text-decoration: none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M8 6l-6 6 6 6"></path><path d="M16 6l6 6-6 6"></path></svg>github</a>
+<a href="#" class="lnk" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; color: var(--muted); text-decoration: none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>linkedin</a>
+<a href="Contact.dc.html" class="lnk" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px; color: var(--muted); text-decoration: none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>contact</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"layout":{"editor":null,"default":"single","tsType":"\"single\" | \"duo\""},"$preview":{"width":1440,"height":2039}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const theme = (this.state && this.state.theme) || this.props.theme || 'dark';
+    const duo = this.props.layout === 'duo';
+    const menu = !!(this.state && this.state.menu);
+    const L = duo
+      ? { navmax: 'none', dir: 'row', align: 'flex-start', gap: '34px', col: '0 0 540px', bpad0: '0px', bpad: '40px' }
+      : { navmax: '1040px', dir: 'column', align: 'stretch', gap: '0px', col: '0 0 auto', bpad0: '0px', bpad: '0px' };
+    const base = {
+      L: Object.assign(L, this.layoutExtra ? this.layoutExtra(duo) : {}),
+      themeClass: theme === 'light' ? 't-light' : 't-dark',
+      isDark: theme !== 'light',
+      isLight: theme === 'light',
+      toggleAria: theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
+      toggleTheme: () => this.setState({ theme: theme === 'light' ? 'dark' : 'light' }),
+      menuOpen: menu,
+      menuAria: menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !menu }),
+    };
+    return Object.assign(base, (() => {
+      const cur = (this.state && this.state.filter) || 'all';
+      const defs = [['all', 'all'], ['web', 'web'], ['mobile', 'mobile'], ['backend', 'backend'], ['ai', 'ai tooling']];
+      const filters = defs.map(([id, label]) => {
+        const on = id === cur;
+        return {
+          label: label,
+          pressed: on ? 'true' : 'false',
+          bg: on ? 'var(--accent)' : 'var(--card)',
+          fg: on ? 'var(--on-accent)' : 'var(--fg)',
+          border: on ? 'var(--accent)' : 'var(--line)',
+          pick: () => this.setState({ filter: id }),
+        };
+      });
+      const has = (tags) => cur === 'all' || tags.indexOf(cur) >= 0;
+      return { filters: filters, showC1: has(['web']), showC2: has(['mobile']), showC3: has(['backend']), showC4: has(['ai']) };
+    })());
+  }
+}
+</script>
+</body>
+</html>

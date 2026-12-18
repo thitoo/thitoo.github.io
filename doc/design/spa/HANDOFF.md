@@ -17,12 +17,19 @@ Goal: turn the current home page into seven full-screen pages that move one page
 | 1 | hello | Existing hero + alien sequence, two buttons (to missions, to contact), scroll cue | Hero bottom padding 140px so the cue never overlaps |
 | 2 | about | Two paragraphs, `// core stack` chips | Chips 12px |
 | 3 | toolkit | `// how I work` 3 cards (Build, Measure, Deliver), `// tools` chips | Cards become 3 small tiles (icon + title only), intro line hidden |
-| 4 | missions | 4 compact mission cards, "all missions" link | Cards show meta + title only |
+| 4 | missions | 4 compact mission cards with logo tiles, "all missions" link. Two cards per row from 694px wide (tablet and up) | Cards show logo, meta and title only |
 | 5 | path | 4 timeline stops in a row with a rail | Stacked, company line and quote hidden |
 | 6 | logs | 4 latest logs | Same |
 | 7 | contact | Heading, 3 channel buttons, email + message form with "Signal received" state, footer line | Same |
 
 Each page has a kicker like `04 / 07 · missions` and a 28 to 40px heading.
+
+## Mission logos (new in v2)
+
+- Every mission card starts with a 40×40 logo tile, left of `mission 0X · category`, 10px gap, 10px radius, 1px `--line` border.
+- Mission 01 (thitoo.github.io) uses the alien head (28px wide, with tilt and blink) on `--bg`.
+- Missions 02 to 04 show an empty tile on `--slot` with the label "Logo". In code, make it a `logo` prop that accepts an image URL; fall back to the placeholder tile when it is missing.
+- The same tile appears on the Projects page cards and in Home's featured missions (see `pages/`).
 
 ## Behaviour (exact values)
 
@@ -77,10 +84,16 @@ Each page has a kicker like `04 / 07 · missions` and a 28 to 40px heading.
 7. The light/dark toggle switches all tokens, including the alien colours.
 8. Lighthouse accessibility is 95 or higher; every control is reachable by keyboard.
 
+## Changelog
+
+- v2: logo tiles on all mission cards (single page app, Projects page, Home featured missions); single page app mission cards now sit two per row on tablet so the page still fits one screen.
+- v1: first handoff.
+
 ## Files
 
-- `screens/`: desktop (1440×900) and phone (393×852) captures (JPG) of every page in dark and light, plus the hero mid-walk and peek.
-- `reference/SPA.dc.html`: the full design markup and logic as built on the canvas (an HTML file with an embedded component class).
+- `screens/spa/`: every page of the single page app at desktop (1440×900), tablet (820×1180) and phone (393×852), dark and light, plus the hero mid-walk and peek.
+- `screens/pages/`: full-length desktop captures of the multi-page designs (Home, Projects, Case study, Experience, Logs, Contact), dark and light.
+- `pages/`: design source for every artboard component (`SPA.dc.html` plus the six multi-page designs). Each is HTML with an embedded component class; treat it as a reference for markup, spacing and logic, not as code to copy.
 - `reference/tokens.css`: dark and light theme tokens.
 - `reference/motion.css`: alien keyframes (measured from the live site) plus the snap, rise-in, back-to-top and dots rules.
 - `reference/pager-reference.js`: the paging, active-page and back-to-top logic to port (to hooks if the project uses React).
