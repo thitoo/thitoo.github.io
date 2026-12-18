@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+Personal portfolio site (React 19 + TypeScript + Vite + Tailwind v4), deployed as the GitHub Pages user site at `https://thitoo.github.io/` (served from the domain root, so Vite `base` stays `/`).
+
+## Commands
+
+Use Bun as the package manager and script runner. Do not use npm, yarn or pnpm.
+
+- `bun install`: install dependencies (use `bun add` / `bun remove` to change them)
+- `bun run dev`: Vite dev server
+- `bun run build`: `tsc -b && vite build` (type-checks first, outputs to `dist/`)
+- `bun run lint`: Oxlint (config in `.oxlintrc.json`)
+- `bun run preview`: serve the production build
+
+There is no test suite. Node version is pinned in `.nvmrc` (22) and used by CI.
+
+## Deploy
+
+Pushing to `main` triggers `.github/workflows/deploy.yml`: `bun install --frozen-lockfile`, `bun audit --audit-level=high`, `bun run lint`, `bun run build`, then deploy `dist/` to Pages. Bun is pinned in the workflow and Node comes from `.nvmrc` (Vite needs it). Commit `bun.lock` with any dependency change, since the frozen install fails if it is out of date. A high-severity audit finding fails the deploy. Work happens on feature branches merged to `main` via PR.
+
+## Architecture
+
+- Content lives in `src/data/profile.ts` (name, tagline, about paragraphs, skills, projects). Edit it to change copy rather than the components.
+- Imports use the `@/` alias (resolved from `tsconfig.app.json` via `resolve.tsconfigPaths` in `vite.config.ts`).
+- `Projects` and `Contact` components exist but are intentionally commented out in `src/App.tsx`. Don't delete them or re-enable them unasked.
+- Theme colors are CSS variables (e.g. `--accent`, `--surface`) defined in `src/index.css`; the alien SVG components derive their colors from them with `color-mix`.
+- Animations (`.alien-beckon`, `.alien-walking`, `.alien-head-bob`) are in `src/index.css`, not in the components.
+
+### Hero intro sequence (spans several files)
+
+`src/hooks/useHeroIntro.ts` drives a three-phase state machine, `walk` -> `peek` -> `done`, used by `Hero`:
+
+1. `walk`: the baby alien (`AlienBaby`) crosses the viewport via the Web Animations API while a clip-path animation on the greeting unveils it in step with the baby's position.
+2. `peek`: a tilted second pose sits at the top-right corner for `PEEK_MS`.
+3. `done`: the baby's head morphs into the scroll-cue head (`AlienHead`) using a View Transition. The two elements share the same `view-transition-name` (the `shared` prop on `AlienBaby`).
+
+Gotchas:
+- The layout effect runs once and drives all phases itself. The walk animation must outlive the `walk` -> `peek` state change, so don't add phase to its deps.
+- Timer fallbacks exist because animation events can be missing or late (background tabs). Content must never get stuck hidden: missing elements, no Web Animations support, or `prefers-reduced-motion` all skip straight to `done`.
+- The `peek` -> `done` swap uses `flushSync` inside `document.startViewTransition`, with a plain fallback when unsupported.
+
+## SEO assets
+
+`index.html` carries the canonical URL and Open Graph/meta tags. `public/og-image.png` is a square 1200x1200 share image (the og:image width/height must match). `public/sitemap.xml` and `public/robots.txt` are hand-maintained. Update them if pages or URLs change.
