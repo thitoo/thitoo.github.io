@@ -88,8 +88,8 @@ export const profile = {
   ],
   links: {
     github: "https://github.com/thitoo",
-    email: "",
-    linkedin: "",
+    email: "thitoo07@gmail.com",
+    linkedin: "https://www.linkedin.com/in/thit-oo-a021a1b4",
   },
 };
 
@@ -122,6 +122,7 @@ export const missions: Mission[] = [
     kind: "Fullstack web app",
     status: "building",
     title: "Ecommerce & Delivery Platform",
+    logo: "/logos/yakkan.png",
     description:
       "In progress: my own idea, built end to end with Claude AI to see how far it can go, and aimed at real work usage rather than a demo.",
     tags: [
@@ -140,6 +141,7 @@ export const missions: Mission[] = [
     kind: "web & mobile",
     status: "building",
     title: "Better",
+    logo: "/logos/better.png",
     description:
       "Better is one-stop digital financial services app for Myanmar, and it's desireable product for Buy Now Pay Later (BNPL) & Loans for consumer.",
     tags: [
@@ -166,6 +168,7 @@ export const missions: Mission[] = [
     kind: "web & mobile",
     status: "live",
     title: "PLUS+",
+    logo: "/logos/plus+.png",
     description:
       "PLUS+ is an innovative employee benefit financing platform designed to enhance financial well-being and satisfaction among employees of partnered organizations in Myanmar. It enables workers to access lifestyle products and services through an affordable lease-to-buy program with flexible monthly repayments deducted directly from their salary.",
     tags: [
@@ -199,6 +202,7 @@ export const missions: Mission[] = [
     kind: "mobile",
     status: "live",
     title: "CAR SHARE",
+    logo: "/logos/car-share.png",
     description:
       "Car Share is a self-drive, keyless, cashless car-sharing service and one of Myanmar’s most advanced mobility solutions. Designed for modern, on-demand transportation, it enables users to reserve, access, and drive vehicles without the need for traditional car rental procedures.",
     tags: [
@@ -233,6 +237,7 @@ export const missions: Mission[] = [
     kind: "mobile",
     status: "live",
     title: "DRIVER",
+    logo: "/logos/driver.png",
     description:
       "Car Share Driver App is required for Extra Drivers to access the Yoma Car Share car that has been reserved by a Yoma Car Share member on the Car Share App. For login and reservation details, please contact the respective Car Share member who authorized the Extra Driver access.",
     tags: [
@@ -267,6 +272,7 @@ export const missions: Mission[] = [
     kind: "web & mobile",
     status: "live",
     title: "DIETIS",
+    logo: "/logos/dietis.png",
     description:
       "Dietis is a patient-facing mobile application built to connect individuals managing chronic conditions or dietary goals directly with their dietitians and physicians.",
     tags: ["Typescript", "React", "React Native", "NextJs", "UX/UI", "Design"],
@@ -282,6 +288,7 @@ export const missions: Mission[] = [
     kind: "mobile",
     status: "live",
     title: "Actxa",
+    logo: "/logos/actxa.png",
     description:
       "Actxa is one of the fitness application wihich is using actxa device. Retrieve fitness data using bluetooth connection. The application can see fitness, workout, weight record for daily.",
     tags: [
@@ -306,30 +313,30 @@ export const missions: Mission[] = [
 export const path: PathStop[] = [
   {
     label: "current mission",
-    period: "[YYYY] → now",
+    period: "2025 → now",
     title: "Backend & cloud engineering",
-    org: "[COMPANY / PERSONAL]",
+    org: "PERSONAL",
     summary: "Building resilient APIs and microservices with Go and AWS.",
   },
   {
     label: "ground control",
-    period: "[YYYY] → now",
-    title: "Scrum Master & Project Manager",
-    org: "[COMPANY]",
+    period: "2025 → now",
+    title: "Scrum Team",
+    org: "Yoma Fleet",
     summary: "Running Scrum for product, BA, design, QA and engineering teams.",
   },
   {
     label: "cross-platform orbit",
-    period: "[YYYY] → [YYYY]",
-    title: "Senior Web & Mobile Engineer",
-    org: "[COMPANY]",
+    period: "2018 → now",
+    title: "Senior Software Engineer",
+    org: "Yoma Fleet",
     summary: "React, React Native, Next.js and TypeScript at high reliability.",
   },
   {
     label: "launch pad",
-    period: "[YYYY] → [YYYY]",
+    period: "2014 → 2017",
     title: "Native Android Engineer",
-    org: "[COMPANY]",
+    org: "AdventSoft",
     summary:
       "Native Android in Java, where every millisecond and megabyte counts.",
   },
@@ -339,26 +346,38 @@ export const path: PathStop[] = [
 export const logs: LogEntry[] = [
   {
     number: "006",
-    title: "Learning Go from scratch as a frontend engineer",
+    title: "Learning fullstack development from scratch as a frontend engineer",
     tag: "#golang",
-    date: "[DATE]",
+    date: "In Progress",
   },
   {
     number: "005",
     title: "AI-augmented refactoring without trading away code quality",
     tag: "#ai-dev",
-    date: "[DATE]",
+    date: "2025",
   },
   {
     number: "004",
     title: "What sprint reviews taught me about product thinking",
     tag: "#product",
-    date: "[DATE]",
+    date: "2023",
   },
   {
     number: "003",
+    title: "What modern web development changed about how I ship",
+    tag: "#web",
+    date: "2020",
+  },
+  {
+    number: "002",
+    title: "Native habits that still guide my cross-platform apps",
+    tag: "#corss-platform",
+    date: "2018",
+  },
+  {
+    number: "001",
     title: "Native Android lessons that still shape my React Native work",
     tag: "#mobile",
-    date: "[DATE]",
+    date: "2013",
   },
 ];

@@ -13,7 +13,7 @@ export function MissionLogo({ logo, title }: { logo?: string; title: string }) {
   }
   if (logo) {
     return (
-      <div className={`${tile} bg-bg`}>
+      <div className={`${tile} overflow-hidden bg-bg`}>
         <img src={logo} alt={`${title} logo`} width={40} height={40} loading="lazy" className="size-full object-contain p-1" />
       </div>
     )

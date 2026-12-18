@@ -11,6 +11,7 @@ export function Logs({ seen }: { seen: boolean }) {
         Notes from the build: AI-augmented development, learning Go, and shipping products people enjoy.
       </p>
       <ol className="mt-7 border-t border-line">
+        {/* Phones show the 4 latest logs so the page fits one screen. */}
         {logs.map((log, i) => {
           const body = (
             <>
@@ -26,7 +27,7 @@ export function Logs({ seen }: { seen: boolean }) {
             </>
           )
           return (
-            <li key={log.number} className={`rise r${Math.min(i + 3, 6)} border-b border-line`}>
+            <li key={log.number} className={`rise r${Math.min(i + 3, 6)} border-b border-line ${i >= 4 ? 'max-sm:hidden' : ''}`}>
               {log.href ? (
                 <a href={log.href} className="flex items-center gap-2 py-4 text-accent hover:bg-halo">
                   {body}
