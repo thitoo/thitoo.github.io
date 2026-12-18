@@ -54,3 +54,9 @@ Gotchas:
 ## SEO assets
 
 `index.html` carries the canonical URL and Open Graph/meta tags. `public/og-image.png` is a square 1200x1200 share image (the og:image width/height must match). `public/sitemap.xml` and `public/robots.txt` are hand-maintained. Update them if pages or URLs change.
+
+## Project Management
+this is only management my app, note down the Todo test. ignore this session when you thinking of to build the app and developing
+### ToDo
+- enahncement the initial page load block the page scroll wait untail the baby alien animation end
+- contact us form trace error
