@@ -19,5 +19,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    // Fake key: tests mock the Web3Forms API, so no real email is ever sent.
+    env: { VITE_WEB3FORMS_KEY: 'test-access-key' },
   },
 })

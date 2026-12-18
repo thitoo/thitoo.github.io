@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { PAGE_IDS } from './helpers'
-import { missions } from '../src/data/profile'
+import { logs, missions } from '../src/data/profile'
 
 const isDesktop = (name: string) => name === 'desktop'
 
@@ -28,7 +28,12 @@ test.describe('page content', () => {
     for (const [i, m] of missions.entries()) {
       const card = cards.nth(i)
       if (m.logo === 'alien') await expect(card.getByRole('img', { name: `${m.title} logo` })).toBeAttached()
-      else if (m.logo) await expect(card.locator(`img[src="${m.logo}"]`)).toBeAttached()
+      else if (m.logo) {
+        const img = card.locator(`img[src="${m.logo}"]`)
+        await expect(img).toBeAttached()
+        await img.scrollIntoViewIfNeeded() // lazy images load only near the viewport
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true)
+      }
       else await expect(card.getByText('Logo', { exact: true })).toBeAttached()
     }
   })
@@ -46,11 +51,11 @@ test.describe('page content', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   })
 
-  test('shows every mission, 4 path stops and 4 logs', async ({ page }) => {
+  test('shows every mission and log, and 4 path stops', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('#missions article')).toHaveCount(missions.length)
     await expect(page.locator('#path li')).toHaveCount(4)
-    await expect(page.locator('#logs li')).toHaveCount(4)
+    await expect(page.locator('#logs li')).toHaveCount(logs.length)
     await expect(page.locator('#toolkit article')).toHaveCount(3)
   })
 
@@ -67,25 +72,72 @@ test.describe('page content', () => {
 })
 
 test.describe('contact form', () => {
-  test('shows "Signal received", sends nothing, and can be reset', async ({ page }) => {
+  const API = 'https://api.web3forms.com/submit'
+  const fill = async (page: import('@playwright/test').Page) => {
+    const form = page.locator('#contact form')
+    await form.getByLabel('email').fill('earthling@example.com')
+    await form.getByLabel('message').fill('Hello from another planet')
+    return form
+  }
+
+  test('sends the message to Web3Forms, shows "Signal received" and can be reset', async ({ page }) => {
+    const bodies: Record<string, string>[] = []
     const external: string[] = []
     page.on('request', (r) => {
       // The site's own privacy-friendly analytics (Umami) is not the form.
       if (!r.url().startsWith('http://localhost') && !r.url().startsWith('data:') && !r.url().includes('umami.is')) external.push(r.url())
+    })
+    await page.route(API, async (route) => {
+      bodies.push(route.request().postDataJSON())
+      await route.fulfill({ json: { success: true, message: 'ok' } })
     })
     await page.goto('/')
     const form = page.locator('#contact form')
     await form.getByLabel('email').fill('not-an-email')
     await form.getByRole('button', { name: /Transmit signal/ }).click()
     await expect(page.getByRole('status')).toHaveCount(0) // native validation blocks the submit
+    expect(bodies).toHaveLength(0)
 
-    await form.getByLabel('email').fill('earthling@example.com')
-    await form.getByLabel('message').fill('Hello from another planet')
+    await fill(page)
     await form.getByRole('button', { name: /Transmit signal/ }).click()
     await expect(page.getByRole('status')).toContainText('Signal received')
+    expect(bodies).toHaveLength(1)
+    expect(bodies[0]).toMatchObject({ access_key: 'test-access-key', email: 'earthling@example.com', message: 'Hello from another planet' })
+    expect(JSON.stringify(bodies[0])).not.toContain('@gmail.com') // the recipient is registered with Web3Forms, not in the page
     await page.getByRole('button', { name: 'Send another' }).click()
     await expect(page.locator('#contact form')).toBeVisible()
-    expect(external).toEqual([])
+    expect(external).toEqual([API])
+  })
+
+  test('shows an error and keeps the form when sending fails, then allows a retry', async ({ page }) => {
+    let calls = 0
+    await page.route(API, async (route) => {
+      calls++
+      if (calls === 1) await route.fulfill({ status: 500, json: { success: false, message: 'boom' } })
+      else await route.fulfill({ json: { success: true } })
+    })
+    await page.goto('/')
+    const form = await fill(page)
+    await form.getByRole('button', { name: /Transmit signal/ }).click()
+    await expect(page.getByRole('alert')).toContainText('lost')
+    await expect(form.getByLabel('message')).toHaveValue('Hello from another planet') // nothing is lost
+    await expect(page.getByRole('status')).toHaveCount(0)
+    await form.getByRole('button', { name: /Transmit signal/ }).click()
+    await expect(page.getByRole('status')).toContainText('Signal received')
+  })
+
+  test('the honeypot field stops bots without sending anything', async ({ page }) => {
+    let calls = 0
+    await page.route(API, (route) => {
+      calls++
+      return route.fulfill({ json: { success: true } })
+    })
+    await page.goto('/')
+    const form = await fill(page)
+    await form.locator('input[name="botcheck"]').evaluate((el: HTMLInputElement) => (el.checked = true))
+    await form.getByRole('button', { name: /Transmit signal/ }).click()
+    await expect(page.getByRole('status')).toContainText('Signal received')
+    expect(calls).toBe(0)
   })
 })
 
