@@ -20,6 +20,12 @@ There is no test suite. Node version is pinned in `.nvmrc` (22) and used by CI.
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`: `bun install --frozen-lockfile`, `bun audit --audit-level=high`, `bun run lint`, `bun run build`, then deploy `dist/` to Pages. Bun is pinned in the workflow and Node comes from `.nvmrc` (Vite needs it). Commit `bun.lock` with any dependency change, since the frozen install fails if it is out of date. A high-severity audit finding fails the deploy. Work happens on feature branches merged to `main` via PR.
 
+## Design rules
+
+New pages and design updates are built from Claude Design output. Adapt that output to the existing stack (React, Tailwind v4, the `@/` alias, theme CSS variables in `src/index.css`).
+
+- Never edit the Baby Alien components or their animations; reuse them as they are. This covers `AlienBaby`, `AlienHead` and their animation CSS in `src/index.css` (`.alien-beckon`, `.alien-walking`, `.alien-head-bob`), plus the hero intro that drives them (`useHeroIntro`). If a design needs a different look, wrap or position them from outside instead of changing them.
+
 ## Architecture
 
 - Content lives in `src/data/profile.ts` (name, tagline, about paragraphs, skills, projects). Edit it to change copy rather than the components.
