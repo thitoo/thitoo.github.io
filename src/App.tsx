@@ -1,6 +1,6 @@
 import { About } from '@/components/About'
 import { BackToTop } from '@/components/BackToTop'
-import { Contact } from '@/components/Contact'
+// import { Contact } from '@/components/Contact'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
 import { Logs } from '@/components/Logs'
