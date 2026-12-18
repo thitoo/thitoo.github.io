@@ -25,3 +25,7 @@ dist-ssr
 
 # Claude Code session exports (dated .txt files in the repo root)
 /20??-??-??-??????-*.txt
+
+# Playwright
+test-results
+playwright-report

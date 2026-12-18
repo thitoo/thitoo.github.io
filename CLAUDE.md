@@ -13,8 +13,9 @@ Use Bun as the package manager and script runner. Do not use npm, yarn or pnpm.
 - `bun run build`: `tsc -b && vite build` (type-checks first, outputs to `dist/`)
 - `bun run lint`: Oxlint (config in `.oxlintrc.json`)
 - `bun run preview`: serve the production build
+- `bun run test:e2e`: Playwright tests in `tests/` (builds and serves the site itself; desktop 1440x900 and phone 393x852 / 412x915). One test: `bunx playwright test -g "<title>" --project=desktop`. First time on a machine: `bunx playwright install chromium`.
 
-There is no test suite. Node version is pinned in `.nvmrc` (22) and used by CI.
+Node version is pinned in `.nvmrc` (22) and used by CI.
 
 ## Deploy
 

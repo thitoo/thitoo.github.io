@@ -15,6 +15,14 @@ type Props = {
   onContact: () => void
 }
 
+function SendIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+    </svg>
+  )
+}
+
 function ArrowIcon() {
   return (
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -51,7 +59,7 @@ export function Hero({ scrollerRef, onNext, onMissions, onContact }: Props) {
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
           Greetings, earthling. I'm <span className="text-accent">{profile.name}</span>
-          <span className="animate-pulse text-accent">_</span>
+          <span className="animate-pulse text-accent motion-reduce:animate-none">_</span>
         </h1>
         <p className="mt-4 max-w-2xl text-sm text-muted sm:mt-6 sm:text-lg">{profile.tagline}</p>
         <blockquote className="mt-4 text-sm font-bold text-accent italic sm:mt-5 sm:text-lg">“{profile.motto}”</blockquote>
@@ -70,7 +78,7 @@ export function Hero({ scrollerRef, onNext, onMissions, onContact }: Props) {
             className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-card px-[18px] text-sm font-bold text-accent"
           >
             Transmit a signal
-            <ArrowIcon />
+            <SendIcon />
           </button>
         </div>
       </div>
