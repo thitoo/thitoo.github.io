@@ -56,11 +56,11 @@ export function Contact({ seen }: { seen: boolean }) {
             Collaborations, product ideas or a good conversation about building with AI: my inbox is open.
           </p>
           <div className="rise r4 mt-5 flex flex-wrap gap-2.5">
-            {email && (
+            {/* {email && (
               <Channel href={`mailto:${email}`} icon={<Mail size={16} />}>
                 email
               </Channel>
-            )}
+            )} */}
             {linkedin && (
               <Channel href={linkedin} icon={<Briefcase size={16} />}>
                 linkedin
@@ -72,7 +72,7 @@ export function Contact({ seen }: { seen: boolean }) {
           </div>
         </div>
 
-        <div className="rise r5 rounded-2xl border border-line2 bg-card p-6 shadow-[0_0_40px_var(--halo)] max-sm:p-4">
+        {/* <div className="rise r5 rounded-2xl border border-line2 bg-card p-6 shadow-[0_0_40px_var(--halo)] max-sm:p-4">
           {status === 'sent' ? (
             <div role="status" className="flex flex-col items-center gap-2 py-6 text-center">
               <AlienHead className="h-14 w-auto text-accent" />
@@ -119,7 +119,7 @@ export function Contact({ seen }: { seen: boolean }) {
               <p className="text-xs text-muted">Your message is delivered by Web3Forms.</p>
             </form>
           )}
-        </div>
+        </div> */}
       </div>
       <p className="rise r6 mt-10 flex items-center gap-2 text-xs tracking-wide text-muted max-sm:mt-6">
         <AlienHead className="h-5 w-auto text-accent" />© {YEAR} · transmission ends here<span className="text-accent">_</span>
