@@ -1,0 +1,106 @@
+/* Alien keyframes (as measured from the live site) plus the single-page behaviours: snap, rise-in, back-to-top, dots. */
+.alien-tilt{animation:tilt 5s ease-in-out infinite;transform-origin:50% 100%}
+.blink{animation:blink 4s ease-in-out infinite}
+.ant{animation:sway 3.2s ease-in-out infinite}
+.ant2{animation-delay:-1.1s}
+.beckon{animation:beckon 2.4s ease-in-out infinite}
+.trot{animation:trot .55s ease-in-out infinite;transform-origin:50% 100%}
+.leg{animation:step .55s ease-in-out infinite}
+.leg-r{animation-delay:-.275s}
+.head-bob{animation:head-bob .55s ease-in-out infinite}
+.chev{animation:cascade 1.6s ease-in-out infinite}
+.chev2{animation-delay:.25s}
+.caret{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+.hero-walk{animation:hero-walk 5.06s linear 0s 1 backwards}
+.hero-reveal{animation:hero-reveal 3.72s linear .44s 1 backwards}
+.hero-peek{animation:hero-peek 3s linear 5.06s 1 none}
+.hero-fly{animation:hero-fly 1.1s cubic-bezier(.65,0,.25,1) 8.06s 1 both}
+.hero-cue{animation:hero-cue .6s ease 8.96s 1 both}
+@keyframes tilt{0%,100%{transform:rotate(0)}
+50%{transform:rotate(-6deg)}
+}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}
+95%{transform:scaleY(.08)}
+}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}
+50%{transform:rotate(9deg)}
+}
+@keyframes beckon{0%,100%{transform:rotate(-6deg)}
+50%{transform:rotate(6deg)}
+}
+@keyframes step{0%,100%{transform:rotate(22deg)}
+50%{transform:rotate(-22deg)}
+}
+@keyframes trot{0%,100%{transform:rotate(1deg) translateY(0)}
+25%,75%{transform:rotate(4deg) translateY(-6px)}
+50%{transform:rotate(7deg) translateY(0)}
+}
+@keyframes head-bob{0%,50%,100%{transform:translateY(0) rotate(0)}
+25%,75%{transform:translateY(-3%) rotate(2deg)}
+}
+@keyframes cascade{0%,100%{opacity:.15;transform:translateY(-2px)}
+50%{opacity:1;transform:translateY(2px)}
+}
+@keyframes pulse{50%{opacity:.5}
+}
+@keyframes hero-walk{0%{left:24px;opacity:0;visibility:visible}
+4%{opacity:1}
+100%{left:100%;opacity:1;visibility:visible}
+}
+@keyframes hero-reveal{from{clip-path:inset(-50px calc(100% + 50px) -50px -50px)}
+to{clip-path:inset(-50px -50px -50px -50px)}
+}
+@keyframes hero-peek{0%{visibility:visible;opacity:0;transform:translateX(100%) rotate(-15deg);animation-timing-function:cubic-bezier(0,0,.2,1)}
+16.7%{visibility:visible;opacity:1;transform:translateX(50%) rotate(-15deg)}
+100%{visibility:visible;opacity:1;transform:translateX(50%) rotate(-15deg)}
+}
+@keyframes hero-fly{from{visibility:hidden;left:calc(100% - 128px);top:18px;width:224px;transform:rotate(-15deg)}
+to{visibility:visible;left:calc(50% - 24px);top:calc(100% - 118px);width:48px;transform:rotate(0)}
+}
+@keyframes hero-fly-sm{from{visibility:hidden;left:calc(100% - 92px);top:18px;width:160px;transform:rotate(-15deg)}
+to{visibility:visible;left:calc(50% - 24px);top:calc(100% - 118px);width:48px;transform:rotate(0)}
+}
+@keyframes hero-cue{from{opacity:0}
+to{opacity:1}
+}
+@media (max-width: 767px){.alien-w{width:160px !important}
+.hero-walk{top:calc(50% - 170px) !important}
+.hero-fly{animation-name:hero-fly-sm}
+}
+@media (prefers-reduced-motion: reduce){.alien-tilt,.blink,.ant,.beckon,.trot,.leg,.head-bob,.chev,.caret,.hero-walk,.hero-reveal,.hero-peek,.hero-fly,.hero-cue{animation:none}
+}
+
+.spa-scroll{scroll-behavior:smooth;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.spa-scroll::-webkit-scrollbar{display:none}
+.sec{scroll-snap-align:start;scroll-snap-stop:always}
+.sec.seen .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.sec.seen .r1{animation-delay:.05s}
+.sec.seen .r2{animation-delay:.12s}
+.sec.seen .r3{animation-delay:.2s}
+.sec.seen .r4{animation-delay:.28s}
+.sec.seen .r5{animation-delay:.36s}
+.sec.seen .r6{animation-delay:.44s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}
+to{opacity:1;transform:none}
+}
+.top-btn{transform:translateY(160%);opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s linear .55s}
+.top-btn.top-on{transform:none;opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s}
+.top-head{display:block;transition:transform .2s ease}
+.top-btn:hover .top-head{transform:translateY(-3px)}
+.dots{display:none}
+@media (min-width: 1100px){.dots{display:flex}
+}
+@media (max-width: 640px){.hide-sm{display:none !important}
+.sec{padding-top:80px !important;padding-bottom:96px !important}
+.work-card{flex:1 1 90px !important;flex-direction:column !important;gap:8px !important;padding:12px !important}
+.work-card p{display:none}
+.work-card h3{font-size:14px !important}
+.tight-sm{padding:12px !important}
+.hero-sec{padding-bottom:140px !important}
+.hero-stack{gap:14px !important}
+.chips-sm li{font-size:12px !important;padding:3px 10px !important}
+}
+@media (prefers-reduced-motion: reduce){.spa-scroll{scroll-behavior:auto}
+.sec.seen .rise{animation:none}
+.top-btn,.top-btn.top-on{transition:none}
+}
