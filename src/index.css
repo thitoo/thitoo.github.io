@@ -386,6 +386,26 @@ body::before {
   .hero-stack {
     gap: 14px !important;
   }
+  /* Toolkit cards become small tiles: icon and title only. */
+  .work-card {
+    flex: 1 1 90px !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+  .work-card p {
+    display: none;
+  }
+  .work-card h3 {
+    font-size: 14px !important;
+  }
+  .tight-sm {
+    padding: 12px !important;
+  }
+  .chips-sm li {
+    font-size: 12px !important;
+    padding: 3px 10px !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

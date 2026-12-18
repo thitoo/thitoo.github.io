@@ -1,37 +1,20 @@
+import { Chips, Kicker, Page, PageHeading } from '@/components/Page'
 import { profile } from '@/data/profile'
-import { SectionHeading } from '@/components/SectionHeading'
 
-export function About() {
+export function About({ seen }: { seen: boolean }) {
   return (
-    <section
-      id="about"
-      className="mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl snap-start snap-always flex-col justify-center px-6 py-12"
-    >
-      <SectionHeading>about</SectionHeading>
-
-      <div className="mt-4 max-w-3xl space-y-3 text-muted">
+    <Page index={1} seen={seen}>
+      <Kicker index={1} />
+      <PageHeading index={1}>// about</PageHeading>
+      <div className="mt-5 max-w-3xl space-y-3.5">
         {profile.about.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p key={paragraph} className="rise r3 text-[clamp(15px,0.3vw+12px,17px)] leading-[1.65] text-muted">
+            {paragraph}
+          </p>
         ))}
       </div>
-
-      <h3 className="mt-6 text-sm font-semibold text-accent">// core stack</h3>
-      <ul className="mt-2 flex flex-wrap gap-2">
-        {profile.skills.map((s) => (
-          <li key={s} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">
-            {s}
-          </li>
-        ))}
-      </ul>
-
-      <h3 className="mt-6 text-sm font-semibold text-accent">// tools</h3>
-      <ul className="mt-2 flex flex-wrap gap-2">
-        {profile.tools.map((t) => (
-          <li key={t} className="rounded-full border border-line bg-surface px-3 py-1 text-sm">
-            {t}
-          </li>
-        ))}
-      </ul>
-    </section>
+      <h3 className="rise r4 mt-8 mb-3 text-sm font-bold text-accent">// core stack</h3>
+      <Chips items={profile.skills} className="rise r5" />
+    </Page>
   )
 }

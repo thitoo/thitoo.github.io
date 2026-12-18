@@ -29,9 +29,11 @@ New pages and design updates are built from Claude Design output. Adapt that out
 
 ## Architecture
 
-- Content lives in `src/data/profile.ts` (name, tagline, about paragraphs, skills, projects). Edit it to change copy rather than the components.
+- The site is seven full-screen pages in one scroller (`src/App.tsx`): hello (`Hero`), about, toolkit, missions, path, logs, contact. `src/data/pages.ts` is the page list; `src/hooks/usePager.ts` owns paging (one page per wheel step, active page, rise-in `seen` state). Pages are `[data-sec]` children of the `<main>` scroller, not window scroll, so scroll listeners must target the scroller (see the `scroller` argument of `useScrollFade`).
+- All copy lives in `src/data/profile.ts` (about, skills, tools, toolkit, missions, path, logs, links). Entries in `[BRACKETS]` are design placeholders still to be replaced with real content. Links, email and LinkedIn render only when set, so leave them empty rather than pointing at dead URLs.
+- The contact form is front-end only (shows "Signal received", sends nothing). Do not describe it as sending messages until a real handler exists.
 - Imports use the `@/` alias (resolved from `tsconfig.app.json` via `resolve.tsconfigPaths` in `vite.config.ts`).
-- `Projects` and `Contact` components exist but are intentionally commented out in `src/App.tsx`. Don't delete them or re-enable them unasked.
+- Phone rules (<=640px) are CSS classes in `src/index.css`: `hide-sm` hides an element, `work-card`, `tight-sm` and `chips-sm` shrink cards and chips. Every page must fit one screen at 393x852 and 412x915 (tested).
 - Theme colors are CSS variables (e.g. `--accent`, `--surface`) defined in `src/index.css`; the alien SVG components derive their colors from them with `color-mix`.
 - Animations (`.alien-beckon`, `.alien-walking`, `.alien-head-bob`) are in `src/index.css`, not in the components.
 
