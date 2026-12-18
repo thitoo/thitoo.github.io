@@ -1,9 +1,9 @@
-import { useState, type ReactNode, type SubmitEvent } from 'react'
+import { type ReactNode } from 'react'
 import { AlienHead } from '@/components/AlienHead'
-import { Briefcase, Code, Mail, Send } from '@/components/icons'
+import { Briefcase, Code } from '@/components/icons'
 import { Kicker, Page } from '@/components/Page'
 import { profile } from '@/data/profile'
-import { sendContact } from '@/lib/sendContact'
+// import { sendContact } from '@/lib/sendContact'
 
 const YEAR = new Date().getFullYear()
 
@@ -21,25 +21,25 @@ function Channel({ href, icon, children }: { href: string; icon: ReactNode; chil
   )
 }
 
-const fieldClass =
-  'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
+// const fieldClass =
+//   'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
 
 export function Contact({ seen }: { seen: boolean }) {
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
-  const submit = async (e: SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    if (data.get('botcheck')) return setStatus('sent') // honeypot: bots tick the hidden box, humans never see it
-    setStatus('sending')
-    try {
-      await sendContact({ email: String(data.get('email')), message: String(data.get('message')) })
-      setStatus('sent')
-    } catch {
+  // const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  // const submit = async (e: SubmitEvent<HTMLFormElement>) => {
+  //   e.preventDefault()
+  //   const data = new FormData(e.currentTarget)
+  //   if (data.get('botcheck')) return setStatus('sent') // honeypot: bots tick the hidden box, humans never see it
+  //   setStatus('sending')
+  //   try {
+  //     await sendContact({ email: String(data.get('email')), message: String(data.get('message')) })
+  //     setStatus('sent')
+  //   } catch {
       
-      setStatus('error')
-    }
-  }
-  const { email, linkedin, github } = profile.links
+  //     setStatus('error')
+  //   }
+  // }
+  const { linkedin, github } = profile.links
 
   return (
     <Page index={6} seen={seen}>
