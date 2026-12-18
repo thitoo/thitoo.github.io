@@ -8,7 +8,7 @@ export interface Mission {
   title: string;
   description: string;
   tags: string[];
-  /** Path under public/, e.g. "/logos/better.svg". Square or near-square works best. Omit for no logo. */
+  /** Image URL under public/, e.g. "/logos/better.svg" (square works best), or "alien" for the alien head. Omit for the "Logo" placeholder tile. */
   logo?: string;
   /** Links are only rendered when set, so there are no dead buttons. */
   caseStudy?: string;
@@ -156,6 +156,7 @@ export const missions: Mission[] = [
     kind: "web",
     status: "live",
     title: "thitoo.github.io",
+    logo: "alien",
     description:
       "This site: a themed personal portfolio with an animated alien, light and dark modes, and privacy-friendly analytics.",
     tags: ["Claude", "Typescript", "React", "Vite", "Tailwind", "Umami"],

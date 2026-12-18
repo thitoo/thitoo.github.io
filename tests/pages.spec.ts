@@ -22,6 +22,30 @@ test.describe('page content', () => {
     await expect(page.getByRole('heading', { name: /Got a mission\?/ })).toBeAttached()
   })
 
+  test('every mission card has a logo tile: alien, image or the Logo placeholder', async ({ page }) => {
+    await page.goto('/')
+    const cards = page.locator('#missions article')
+    for (const [i, m] of missions.entries()) {
+      const card = cards.nth(i)
+      if (m.logo === 'alien') await expect(card.getByRole('img', { name: `${m.title} logo` })).toBeAttached()
+      else if (m.logo) await expect(card.locator(`img[src="${m.logo}"]`)).toBeAttached()
+      else await expect(card.getByText('Logo', { exact: true })).toBeAttached()
+    }
+  })
+
+  test('tablet: missions sit two per row and the page can scroll to the last card', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'viewport is set in the test')
+    await page.setViewportSize({ width: 820, height: 1180 })
+    await page.goto('/')
+    const grid = page.locator('#missions article').first().locator('..')
+    const columns = await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)
+    expect(columns).toBe(2)
+    const last = page.locator('#missions article').last()
+    await last.scrollIntoViewIfNeeded()
+    await expect(last).toBeInViewport()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  })
+
   test('shows every mission, 4 path stops and 4 logs', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('#missions article')).toHaveCount(missions.length)
