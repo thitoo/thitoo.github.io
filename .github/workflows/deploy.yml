@@ -27,6 +27,8 @@ jobs:
       - run: bun audit --audit-level=high
       - run: bun run lint
       - run: bun run build
+        env:
+          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_ACCESS_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -7,7 +7,11 @@ import { useEffect, useRef, type RefObject } from 'react'
  * as the user scrolls. `distance` is the fraction of the section's height over
  * which the fade happens (0.4 = fully gone after 40%).
  */
-export function useScrollFade<T extends HTMLElement>(section: RefObject<HTMLElement | null>, distance = 0.4) {
+export function useScrollFade<T extends HTMLElement>(
+  section: RefObject<HTMLElement | null>,
+  distance = 0.4,
+  scroller?: RefObject<HTMLElement | null>,
+) {
   const target = useRef<T>(null)
 
   useEffect(() => {
@@ -30,15 +34,16 @@ export function useScrollFade<T extends HTMLElement>(section: RefObject<HTMLElem
       if (!frame) frame = requestAnimationFrame(update)
     }
 
+    const scrollTarget: HTMLElement | Window = scroller?.current ?? window
     update()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    scrollTarget.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
-      window.removeEventListener('scroll', onScroll)
+      scrollTarget.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [section, distance])
+  }, [section, distance, scroller])
 
   return target
 }

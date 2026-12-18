@@ -12,6 +12,20 @@
   --accent: #047857;
   --on-accent: #ffffff;
   --glow: rgba(4, 160, 110, 0.3);
+  --line2: #8fcfae;
+  --halo: rgba(4, 120, 87, 0.08);
+  --ring: rgba(4, 120, 87, 0.15);
+  --fill22: #c8e1da;
+  --fill45: #8ec2b3;
+  --card: rgba(255, 255, 255, 0.8);
+  --inset: rgba(241, 250, 245, 0.9);
+  --slot: #e2f1e9;
+  --hdr: rgba(241, 250, 245, 0.82);
+  --ftr: rgba(241, 250, 245, 0.75);
+  --band: linear-gradient(135deg, rgba(4, 120, 87, 0.12), rgba(255, 255, 255, 0.9));
+  --ph: #5f7f70;
+  --building: #b45309;
+  --planned: #3b5bdb;
   --sky-opacity: 0.3;
   --sky-filter: brightness(0) sepia(1) hue-rotate(110deg) saturate(2.5); /* white stars become dark green ink on the pale sky */
   --nebula-warm: rgba(240, 140, 60, 0.26);
@@ -29,6 +43,20 @@
   --accent: #39ff88;
   --on-accent: #04110a;
   --glow: rgba(57, 255, 136, 0.35);
+  --line2: #1d5c3a;
+  --halo: rgba(57, 255, 136, 0.08);
+  --ring: rgba(57, 255, 136, 0.15);
+  --fill22: #144829;
+  --fill45: #1f7e47;
+  --card: rgba(10, 21, 17, 0.78);
+  --inset: rgba(4, 8, 10, 0.6);
+  --slot: #0c1d15;
+  --hdr: rgba(4, 8, 10, 0.82);
+  --ftr: rgba(4, 8, 10, 0.7);
+  --band: linear-gradient(135deg, rgba(20, 72, 41, 0.55), rgba(10, 21, 17, 0.85));
+  --ph: #7fa592;
+  --building: #f5b46a;
+  --planned: #9fb8ff;
   --sky-opacity: 0.5;
   --sky-filter: none;
   --nebula-warm: rgba(230, 120, 50, 0.16);
@@ -45,6 +73,19 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
+  --color-line2: var(--line2);
+  --color-card: var(--card);
+  --color-inset: var(--inset);
+  --color-slot: var(--slot);
+  --color-hdr: var(--hdr);
+  --color-ftr: var(--ftr);
+  --color-halo: var(--halo);
+  --color-ring: var(--ring);
+  --color-fill22: var(--fill22);
+  --color-fill45: var(--fill45);
+  --color-ph: var(--ph);
+  --color-building: var(--building);
+  --color-planned: var(--planned);
   --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --shadow-glow: 0 0 24px var(--glow);
@@ -54,10 +95,7 @@ html {
   /* The baby alien peeks past the right viewport edge. Clip on the root too: on phones and tablets
      the body alone is not enough, and the page would widen and scroll sideways. */
   /* overflow-x: clip; */
-  scroll-behavior: smooth;
-  /* Page-by-page scrolling: every section is one screen and snaps into place below the sticky header. */
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: 3.5rem;
+  /* Paging (snap, smooth scroll) lives on the .spa-scroll element, not on the window. */
 }
 
 body {
@@ -267,5 +305,118 @@ body::before {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none;
+  }
+}
+
+/* Single page layout: one full-viewport scroller, one page per screen. */
+.spa-scroll {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.spa-scroll::-webkit-scrollbar {
+  display: none;
+}
+.sec {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Rise-in: marked children animate in when their page becomes visible. The resting look is the
+   element's own style, so nothing stays hidden if scripting fails. */
+.sec.seen .rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.sec.seen .r1 { animation-delay: 0.05s; }
+.sec.seen .r2 { animation-delay: 0.12s; }
+.sec.seen .r3 { animation-delay: 0.2s; }
+.sec.seen .r4 { animation-delay: 0.28s; }
+.sec.seen .r5 { animation-delay: 0.36s; }
+.sec.seen .r6 { animation-delay: 0.44s; }
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Back-to-top alien head: slides up from below the corner from page 3 onward. */
+.top-btn {
+  transform: translateY(160%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease,
+    visibility 0s linear 0.55s;
+}
+.top-btn.top-on {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease,
+    visibility 0s;
+}
+.top-head {
+  display: block;
+  transition: transform 0.2s ease;
+}
+.top-btn:hover .top-head {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 640px) {
+  .hide-sm {
+    display: none !important;
+  }
+  .sec {
+    padding-top: 80px !important;
+    padding-bottom: 96px !important;
+  }
+  .hero-sec {
+    padding-bottom: 140px !important;
+  }
+  .hero-stack {
+    gap: 14px !important;
+  }
+  /* Toolkit cards become small tiles: icon and title only. */
+  .work-card {
+    flex: 1 1 90px !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+  .work-card p {
+    display: none;
+  }
+  .work-card h3 {
+    font-size: 14px !important;
+  }
+  .tight-sm {
+    padding: 12px !important;
+  }
+  .chips-sm li {
+    font-size: 12px !important;
+    padding: 3px 10px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spa-scroll {
+    scroll-behavior: auto;
+  }
+  .sec.seen .rise {
+    animation: none;
+  }
+  .top-btn,
+  .top-btn.top-on {
+    transition: none;
   }
 }

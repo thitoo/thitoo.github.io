@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type RefObject } from 'react'
 import { AlienBaby } from '@/components/AlienBaby'
 import { AlienHead } from '@/components/AlienHead'
 import { ScrollChevrons } from '@/components/ScrollChevrons'
@@ -7,7 +7,31 @@ import { profile } from '@/data/profile'
 import { useHeroIntro } from '@/hooks/useHeroIntro'
 import { useScrollFade } from '@/hooks/useScrollFade'
 
-export function Hero() {
+type Props = {
+  /** The element that scrolls the pages (the cue fades as it scrolls). */
+  scrollerRef: RefObject<HTMLElement | null>
+  onNext: () => void
+  onMissions: () => void
+  onContact: () => void
+}
+
+function SendIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+    </svg>
+  )
+}
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  )
+}
+
+export function Hero({ scrollerRef, onNext, onMissions, onContact }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
   const messageRef = useRef<HTMLDivElement>(null)
   const walkerRef = useRef<HTMLDivElement>(null)
@@ -15,46 +39,54 @@ export function Hero() {
   // from the top right corner, and after a hold its head flies to the scroll-cue head.
   const phase = useHeroIntro(messageRef, walkerRef)
   // The scroll cue fades out as you scroll past the hero and back in when you return.
-  const cueRef = useScrollFade<HTMLAnchorElement>(sectionRef)
+  const cueRef = useScrollFade<HTMLButtonElement>(sectionRef, 0.4, scrollerRef)
 
   return (
     <section
       ref={sectionRef}
       data-phase={phase}
-      className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-4xl snap-start snap-always flex-col justify-center px-6 pt-10 pb-32 sm:pt-16 sm:pb-40"
+      data-sec=""
+      data-hero=""
+      aria-label="hello"
+      id="hello"
+      className="sec hero-sec relative box-border flex min-h-full flex-col justify-center pt-24 pb-[150px]"
     >
-      <div ref={messageRef}>
+      <div className="mx-auto w-full max-w-[1040px] px-6">
+      <div ref={messageRef} className="hero-stack">
         <p className="flex items-center gap-1.5 text-sm text-fg">
           <SparklesIcon className="size-5 text-accent" />
           <span className="text-accent">{profile.roleHighlight}</span> {profile.role}
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
           Greetings, earthling. I'm <span className="text-accent">{profile.name}</span>
-          <span className="animate-pulse text-accent">_</span>
+          <span className="animate-pulse text-accent motion-reduce:animate-none">_</span>
         </h1>
         <p className="mt-4 max-w-2xl text-sm text-muted sm:mt-6 sm:text-lg">{profile.tagline}</p>
         <blockquote className="mt-4 text-sm font-bold text-accent italic sm:mt-5 sm:text-lg">“{profile.motto}”</blockquote>
-        {/* <div className="mt-8 flex gap-4">
-          <a
-            href="#projects"
-            className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent shadow-glow hover:opacity-90"
+        <div className="mt-6 flex flex-wrap gap-3 pt-1">
+          <button
+            type="button"
+            onClick={onMissions}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-accent bg-accent px-[18px] text-sm font-bold text-on-accent shadow-glow"
           >
-            View projects
-          </a>
-          <a
-            href={profile.links.github}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-md border border-line px-5 py-2.5 text-sm font-semibold hover:border-accent hover:text-accent"
+            View missions
+            <ArrowIcon />
+          </button>
+          <button
+            type="button"
+            onClick={onContact}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-card px-[18px] text-sm font-bold text-accent"
           >
-            GitHub
-          </a>
-        </div> */}
+            Transmit a signal
+            <SendIcon />
+          </button>
+        </div>
+      </div>
       </div>
           {/* //  */}
       {/* Walking pose: the baby crosses the screen at mid height, outside the layout flow so the greeting keeps
           the full width, and walks out of sight past the right edge. */}
-      <div className="pointer-events-none absolute top-10 bottom-32 left-6 z-10 flex items-center sm:top-16 sm:bottom-40">
+      <div className="pointer-events-none absolute top-24 bottom-[150px] left-6 z-10 flex items-center max-sm:top-20 max-sm:bottom-[140px]">
         <AlienBaby
           ref={walkerRef}
           walking
@@ -75,11 +107,12 @@ export function Hero() {
         />
       </div>
 
-      <a
+      <button
+        type="button"
         ref={cueRef}
-        href="#about"
+        onClick={onNext}
         aria-label="Scroll to about section"
-        className="absolute bottom-6 left-1/2 flex w-max max-w-full -translate-x-1/2 flex-col items-center gap-1 text-accent"
+        className="absolute cursor-pointer border-0 bg-transparent p-0 bottom-6 left-1/2 flex w-max max-w-full -translate-x-1/2 flex-col items-center gap-1 text-accent"
       >
         {/* Landing spot for the baby alien's head (shared element transition). */}
         <span
@@ -90,7 +123,7 @@ export function Hero() {
         </span>
         <span className="cue-extra text-xs tracking-wide text-muted">Curious to know more? Come on down</span>
         <ScrollChevrons className="cue-extra h-6 w-6" />
-      </a>
+      </button>
     </section>
   )
 }

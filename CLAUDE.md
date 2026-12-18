@@ -13,18 +13,28 @@ Use Bun as the package manager and script runner. Do not use npm, yarn or pnpm.
 - `bun run build`: `tsc -b && vite build` (type-checks first, outputs to `dist/`)
 - `bun run lint`: Oxlint (config in `.oxlintrc.json`)
 - `bun run preview`: serve the production build
+- `bun run test:e2e`: Playwright tests in `tests/` (builds and serves the site itself; desktop 1440x900 and phone 393x852 / 412x915). One test: `bunx playwright test -g "<title>" --project=desktop`. First time on a machine: `bunx playwright install chromium`.
 
-There is no test suite. Node version is pinned in `.nvmrc` (22) and used by CI.
+Node version is pinned in `.nvmrc` (22) and used by CI.
 
 ## Deploy
 
 Pushing to `main` triggers `.github/workflows/deploy.yml`: `bun install --frozen-lockfile`, `bun audit --audit-level=high`, `bun run lint`, `bun run build`, then deploy `dist/` to Pages. Bun is pinned in the workflow and Node comes from `.nvmrc` (Vite needs it). Commit `bun.lock` with any dependency change, since the frozen install fails if it is out of date. A high-severity audit finding fails the deploy. Work happens on feature branches merged to `main` via PR.
 
+## Design rules
+
+New pages and design updates are built from Claude Design output. Adapt that output to the existing stack (React, Tailwind v4, the `@/` alias, theme CSS variables in `src/index.css`).
+
+- Never edit the Baby Alien components or their animations; reuse them as they are. This covers `AlienBaby`, `AlienHead` and their animation CSS in `src/index.css` (`.alien-beckon`, `.alien-walking`, `.alien-head-bob`), plus the hero intro that drives them (`useHeroIntro`). If a design needs a different look, wrap or position them from outside instead of changing them.
+
 ## Architecture
 
-- Content lives in `src/data/profile.ts` (name, tagline, about paragraphs, skills, projects). Edit it to change copy rather than the components.
+- The site is seven full-screen pages in one scroller (`src/App.tsx`): hello (`Hero`), about, toolkit, missions, path, logs, contact. `src/data/pages.ts` is the page list; `src/hooks/usePager.ts` owns paging (one page per wheel step, active page, rise-in `seen` state). Pages are `[data-sec]` children of the `<main>` scroller, not window scroll, so scroll listeners must target the scroller (see the `scroller` argument of `useScrollFade`).
+- All copy lives in `src/data/profile.ts` (about, skills, tools, toolkit, missions, path, logs, links). Entries in `[BRACKETS]` are design placeholders still to be replaced with real content. Links, email and LinkedIn render only when set, so leave them empty rather than pointing at dead URLs.
+- Mission cards show a 40px logo tile (`MissionLogo`). A mission's `logo` is an image URL (files in `public/logos/`) or `'alien'` for the alien head; unset shows the "Logo" placeholder tile. Phone cards keep two per row with a 32px tile and no meta line so all missions fit one screen.
+- The contact form posts to Web3Forms (`src/lib/sendContact.ts`), which emails the address registered for the access key; the recipient is never in the code. The key comes from `VITE_WEB3FORMS_KEY` (`.env.local` locally, the `WEB3FORMS_ACCESS_KEY` repository variable in CI, see `.env.example`). It is public by design but kept out of git. Tests set a fake key and mock the API, so they never send email.
 - Imports use the `@/` alias (resolved from `tsconfig.app.json` via `resolve.tsconfigPaths` in `vite.config.ts`).
-- `Projects` and `Contact` components exist but are intentionally commented out in `src/App.tsx`. Don't delete them or re-enable them unasked.
+- Phone rules (<=640px) are CSS classes in `src/index.css`: `hide-sm` hides an element, `work-card`, `tight-sm` and `chips-sm` shrink cards and chips. Every page must fit one screen at 393x852 and 412x915 (tested).
 - Theme colors are CSS variables (e.g. `--accent`, `--surface`) defined in `src/index.css`; the alien SVG components derive their colors from them with `color-mix`.
 - Animations (`.alien-beckon`, `.alien-walking`, `.alien-head-bob`) are in `src/index.css`, not in the components.
 
