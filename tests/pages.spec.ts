@@ -109,6 +109,63 @@ test.describe('contact form', () => {
     expect(external).toEqual([API])
   })
 
+  test.describe('field validation (email and message are required)', () => {
+    const submitBtn = (page: import('@playwright/test').Page) => page.locator('#contact form').getByRole('button', { name: /Transmit signal/ })
+
+    test('empty submit shows both messages, focuses email and sends nothing', async ({ page }) => {
+      let calls = 0
+      await page.route(API, (route) => {
+        calls++
+        return route.fulfill({ json: { success: true } })
+      })
+      await page.goto('/')
+      await submitBtn(page).click()
+      const form = page.locator('#contact form')
+      await expect(form.getByText('Please enter email.')).toBeVisible()
+      await expect(form.getByText('Please enter your message.')).toBeVisible()
+      await expect(form.getByLabel('email')).toHaveAttribute('aria-invalid', 'true')
+      await expect(form.getByLabel('message')).toHaveAttribute('aria-invalid', 'true')
+      await expect(form.getByLabel('email')).toBeFocused()
+      await expect(form.getByLabel('email')).toHaveAccessibleDescription('Please enter email.')
+      await expect(page.getByRole('status')).toHaveCount(0)
+      expect(calls).toBe(0)
+    })
+
+    test('a malformed email gets its own message, and a whitespace-only message counts as empty', async ({ page }) => {
+      await page.goto('/')
+      const form = page.locator('#contact form')
+      await form.getByLabel('email').fill('not-an-email')
+      await form.getByLabel('message').fill('   ')
+      await submitBtn(page).click()
+      await expect(form.getByText('Enter a valid email address, like you@example.com.')).toBeVisible()
+      await expect(form.getByText('Please enter your message.')).toBeVisible()
+      await expect(form.getByText('Please enter email.')).toHaveCount(0)
+    })
+
+    test('only the invalid field is flagged, focus goes to it, and each message clears as you type', async ({ page }) => {
+      let calls = 0
+      await page.route(API, (route) => {
+        calls++
+        return route.fulfill({ json: { success: true } })
+      })
+      await page.goto('/')
+      const form = page.locator('#contact form')
+      await form.getByLabel('email').fill('earthling@example.com')
+      await submitBtn(page).click()
+      await expect(form.getByText('Please enter your message.')).toBeVisible()
+      await expect(form.getByText('Please enter email.')).toHaveCount(0)
+      await expect(form.getByLabel('email')).not.toHaveAttribute('aria-invalid', 'true')
+      await expect(form.getByLabel('message')).toBeFocused()
+
+      await form.getByLabel('message').fill('Hello')
+      await expect(form.getByText('Please enter your message.')).toHaveCount(0)
+      await expect(form.getByLabel('message')).not.toHaveAttribute('aria-invalid', 'true')
+      await submitBtn(page).click()
+      await expect(page.getByRole('status')).toContainText('Signal received')
+      expect(calls).toBe(1)
+    })
+  })
+
   test('shows an error and keeps the form when sending fails, then allows a retry', async ({ page }) => {
     let calls = 0
     await page.route(API, async (route) => {

@@ -4,6 +4,8 @@ import { currentPage, onPage, PAGE_IDS } from './helpers'
 const isDesktop = (name: string) => name === 'desktop'
 
 test.describe('hero intro (criterion 1)', () => {
+  test.use({ reducedMotion: 'no-preference' })
+
   test('walks in, peeks, then the head lands in the scroll cue at the width-based pace', async ({ page }) => {
     await page.goto('/')
     const hero = page.locator('section[data-hero]')
@@ -41,7 +43,9 @@ test.describe('hero intro (criterion 1)', () => {
     await page.getByRole('button', { name: 'Scroll to about section' }).click()
     await expect.poll(() => onPage(page, 1)).toBe(true)
   })
+})
 
+test.describe('hero buttons', () => {
   test('hero buttons go to missions and contact', async ({ page }) => {
     await page.goto('/')
     await page.getByRole('button', { name: 'View missions' }).click()
@@ -177,6 +181,7 @@ test.describe('reduced motion (criterion 6)', () => {
   test('paging still works, instantly, with no animations', async ({ page }, info) => {
     await page.goto('/')
     await expect(page.locator('section[data-hero]')).toHaveAttribute('data-phase', 'done')
+    await expect(page.locator('main')).not.toHaveAttribute('data-scroll-locked', '') // no intro, so no scroll lock
     const smooth = await page.evaluate(() => getComputedStyle(document.querySelector('main')!).scrollBehavior)
     expect(smooth).toBe('auto')
     // Only animations on elements that are actually visible count (the hidden walking pose keeps its
@@ -229,5 +234,79 @@ test.describe('theme (criterion 7)', () => {
     before.tokens.forEach((value, i) => expect(after.tokens[i], `token #${i}`).not.toBe(value))
     expect(after.alien).not.toBe(before.alien)
     expect(info.project.name).toBeTruthy()
+  })
+})
+
+test.describe('scroll lock during the intro', () => {
+  test.use({ reducedMotion: 'no-preference' })
+
+  const sectionNav = (page: import('@playwright/test').Page) => page.getByRole('navigation', { name: 'Sections' })
+
+  test('walk and peek: wheel, keys, Tab, nav, dots and hero buttons cannot leave page 1', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'wheel and keyboard gestures run on desktop')
+    await page.goto('/')
+    const main = page.locator('main')
+    const hero = page.locator('section[data-hero]')
+    await expect(main).toHaveAttribute('data-scroll-locked', '')
+
+    const assertStuckOnPageOne = async () => {
+      await page.mouse.move(700, 450)
+      await page.mouse.wheel(0, 600)
+      for (const key of ['PageDown', 'Space', 'ArrowDown', 'End']) await page.keyboard.press(key)
+      await page.waitForTimeout(1200) // longer than a smooth scroll would take
+      expect(await onPage(page, 0)).toBe(true)
+      expect(await page.evaluate(() => getComputedStyle(document.querySelector('main')!).overflowY)).toBe('hidden')
+      // Tab never lands inside a later page (they are inert while locked).
+      for (let i = 0; i < 12; i++) {
+        await page.keyboard.press('Tab')
+        expect(await page.evaluate(() => !!document.activeElement?.closest('[data-sec]:not([data-hero])'))).toBe(false)
+      }
+      expect(await onPage(page, 0)).toBe(true)
+    }
+
+    await expect(hero).toHaveAttribute('data-phase', 'walk')
+    await assertStuckOnPageOne()
+    await expect(page.locator('#about')).toHaveAttribute('inert', '')
+
+    // Controls look and act disabled.
+    await expect(sectionNav(page).getByRole('button', { name: 'about' })).toBeDisabled()
+    await expect(page.getByRole('navigation', { name: 'Pages' }).getByRole('button', { name: 'Go to missions' })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'View missions' })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Transmit a signal' })).toBeDisabled()
+    await page.getByRole('button', { name: 'View missions' }).click({ force: true })
+    await page.waitForTimeout(800)
+    expect(await onPage(page, 0)).toBe(true)
+
+    await expect(hero).toHaveAttribute('data-phase', 'peek', { timeout: 12_000 })
+    await assertStuckOnPageOne()
+  })
+
+  test('stays locked through the head flight, then unlocks everything', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'wheel gestures run on desktop')
+    await page.goto('/')
+    const main = page.locator('main')
+    await expect(page.locator('section[data-hero]')).toHaveAttribute('data-phase', 'done', { timeout: 20_000 })
+    await expect(main).toHaveAttribute('data-scroll-locked', '') // the flight still plays
+
+    await expect(main).not.toHaveAttribute('data-scroll-locked', '', { timeout: 5000 })
+    await expect(page.locator('#about')).not.toHaveAttribute('inert', '')
+    await expect(sectionNav(page).getByRole('button', { name: 'about' })).toBeEnabled()
+    await expect(page.getByRole('button', { name: 'View missions' })).toBeEnabled()
+    await page.mouse.move(700, 450)
+    await page.mouse.wheel(0, 120)
+    await expect.poll(() => onPage(page, 1)).toBe(true)
+  })
+
+  test('phone: the menu, hero buttons and cue are disabled and the page cannot scroll while it plays', async ({ page }, info) => {
+    test.skip(isDesktop(info.project.name), 'phone viewports only')
+    await page.goto('/')
+    await expect(page.locator('main')).toHaveAttribute('data-scroll-locked', '')
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'View missions' })).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Transmit a signal' })).toBeDisabled()
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('main')!).overflowY)).toBe('hidden')
+    await page.keyboard.press('PageDown')
+    await page.waitForTimeout(1000)
+    expect(await onPage(page, 0)).toBe(true)
   })
 })

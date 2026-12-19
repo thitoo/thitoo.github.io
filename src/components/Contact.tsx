@@ -1,9 +1,11 @@
-import { type ReactNode } from 'react'
+import { useRef, useState, type ReactNode, type SubmitEvent } from 'react'
 import { AlienHead } from '@/components/AlienHead'
-import { Briefcase, Code } from '@/components/icons'
+import { FieldError } from '@/components/FieldError'
+import { Briefcase, Code, Send } from '@/components/icons'
 import { Kicker, Page } from '@/components/Page'
 import { profile } from '@/data/profile'
-// import { sendContact } from '@/lib/sendContact'
+import { sendContact } from '@/lib/sendContact'
+import { validate, type Errors, type Field } from '@/lib/validate'
 
 const YEAR = new Date().getFullYear()
 
@@ -21,24 +23,34 @@ function Channel({ href, icon, children }: { href: string; icon: ReactNode; chil
   )
 }
 
-// const fieldClass =
-//   'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
+const fieldClass =
+  'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
 
 export function Contact({ seen }: { seen: boolean }) {
-  // const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
-  // const submit = async (e: SubmitEvent<HTMLFormElement>) => {
-  //   e.preventDefault()
-  //   const data = new FormData(e.currentTarget)
-  //   if (data.get('botcheck')) return setStatus('sent') // honeypot: bots tick the hidden box, humans never see it
-  //   setStatus('sending')
-  //   try {
-  //     await sendContact({ email: String(data.get('email')), message: String(data.get('message')) })
-  //     setStatus('sent')
-  //   } catch {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [errors, setErrors] = useState<Errors>({})
+  const emailRef = useRef<HTMLInputElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+  const clearError = (field: Field) => setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev))
+  const submit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    const found = validate(String(data.get('email') ?? ''), String(data.get('message') ?? ''))
+    setErrors(found)
+    if (found.email || found.message) {
+      ;(found.email ? emailRef : messageRef).current?.focus()
+      return
+    }
+    if (data.get('botcheck')) return setStatus('sent') // honeypot: bots tick the hidden box, humans never see it
+    setStatus('sending')
+    try {
+      await sendContact({ email: String(data.get('email')), message: String(data.get('message')) })
+      setStatus('sent')
+    } catch {
       
-  //     setStatus('error')
-  //   }
-  // }
+      setStatus('error')
+    }
+  }
   const { linkedin, github } = profile.links
 
   return (
@@ -56,11 +68,6 @@ export function Contact({ seen }: { seen: boolean }) {
             Collaborations, product ideas or a good conversation about building with AI: my inbox is open.
           </p>
           <div className="rise r4 mt-5 flex flex-wrap gap-2.5">
-            {/* {email && (
-              <Channel href={`mailto:${email}`} icon={<Mail size={16} />}>
-                email
-              </Channel>
-            )} */}
             {linkedin && (
               <Channel href={linkedin} icon={<Briefcase size={16} />}>
                 linkedin
@@ -72,7 +79,7 @@ export function Contact({ seen }: { seen: boolean }) {
           </div>
         </div>
 
-        {/* <div className="rise r5 rounded-2xl border border-line2 bg-card p-6 shadow-[0_0_40px_var(--halo)] max-sm:p-4">
+        <div className="rise r5 rounded-2xl border border-line2 bg-card p-6 shadow-[0_0_40px_var(--halo)] max-sm:p-4">
           {status === 'sent' ? (
             <div role="status" className="flex flex-col items-center gap-2 py-6 text-center">
               <AlienHead className="h-14 w-auto text-accent" />
@@ -89,23 +96,50 @@ export function Contact({ seen }: { seen: boolean }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={submit} className="space-y-4 max-sm:space-y-3">
+            <form onSubmit={submit} noValidate className="space-y-4 max-sm:space-y-3">
               <div>
                 <label htmlFor="spa-email" className="text-xs text-muted">
                   email
                 </label>
-                <input id="spa-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={fieldClass} />
+                <input
+                  ref={emailRef}
+                  id="spa-email"
+                  name="email"
+                  type="email"
+                  required
+                  aria-required="true"
+                  aria-invalid={errors.email ? true : undefined}
+                  aria-describedby={errors.email ? 'spa-email-err' : undefined}
+                  onChange={() => clearError('email')}
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  className={`${fieldClass} ${errors.email ? 'border-danger!' : ''}`}
+                />
+                <FieldError id="spa-email-err">{errors.email}</FieldError>
               </div>
               <div>
                 <label htmlFor="spa-msg" className="text-xs text-muted">
                   message
                 </label>
-                <textarea id="spa-msg" name="message" rows={3} required placeholder="What are we building?" className={`${fieldClass} resize-y`} />
+                <textarea
+                  ref={messageRef}
+                  id="spa-msg"
+                  name="message"
+                  rows={3}
+                  required
+                  aria-required="true"
+                  aria-invalid={errors.message ? true : undefined}
+                  aria-describedby={errors.message ? 'spa-msg-err' : undefined}
+                  onChange={() => clearError('message')}
+                  placeholder="What are we building?"
+                  className={`${fieldClass} resize-y ${errors.message ? 'border-danger!' : ''}`}
+                />
+                <FieldError id="spa-msg-err">{errors.message}</FieldError>
               </div>
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               {status === 'error' && (
                 <p role="alert" className="text-sm text-fg">
-                  The signal got lost. Try again, or use the email button.
+                  The signal got lost. Try again, or use the email thitoo07@gmail.com or find me on linkin.
                 </p>
               )}
               <button
@@ -116,10 +150,10 @@ export function Contact({ seen }: { seen: boolean }) {
                 {status === 'sending' ? 'Transmitting…' : 'Transmit signal'}
                 <Send size={16} />
               </button>
-              <p className="text-xs text-muted">Your message is delivered by Web3Forms.</p>
+              <p className="text-xs text-muted">Your message is delivered to my box directly.</p>
             </form>
           )}
-        </div> */}
+        </div>
       </div>
       <p className="rise r6 mt-10 flex items-center gap-2 text-xs tracking-wide text-muted max-sm:mt-6">
         <AlienHead className="h-5 w-auto text-accent" />© {YEAR} · transmission ends here<span className="text-accent">_</span>

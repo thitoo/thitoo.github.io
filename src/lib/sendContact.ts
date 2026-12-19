@@ -18,7 +18,7 @@ export async function sendContact({ email, message }: ContactMessage): Promise<v
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
       access_key: ACCESS_KEY,
-      subject: 'New message from thitoo.github.io',
+      subject: '[Portfolio] New inquiry',
       from_name: 'thitoo.github.io contact form',
       email, // Web3Forms uses this as the reply-to address
       message,

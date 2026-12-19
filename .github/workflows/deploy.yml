@@ -21,10 +21,16 @@ jobs:
       # Repository-level secret or variable. Environment-scoped ones are not visible to this job.
       - name: Require the contact form key
         env:
-          WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY || vars.WEB3FORMS_ACCESS_KEY }}
+          FROM_SECRET: ${{ secrets.WEB3FORMS_ACCESS_KEY }}
+          FROM_VARIABLE: ${{ vars.WEB3FORMS_ACCESS_KEY }}
         run: |
-          if [ -z "${WEB3FORMS_ACCESS_KEY//[[:space:]]/}" ]; then
-            echo "::error title=Missing WEB3FORMS_ACCESS_KEY::Set WEB3FORMS_ACCESS_KEY as a repository secret or variable (Settings > Secrets and variables > Actions). The contact form needs it at build time."
+          # Report only whether each source is set, never the value.
+          state() { if [ -z "${1//[[:space:]]/}" ]; then echo "empty or not visible to this job"; else echo "set (${#1} characters)"; fi; }
+          echo "repository: ${GITHUB_REPOSITORY}, ref: ${GITHUB_REF}, event: ${GITHUB_EVENT_NAME}"
+          echo "secret WEB3FORMS_ACCESS_KEY:   $(state "$FROM_SECRET")"
+          echo "variable WEB3FORMS_ACCESS_KEY: $(state "$FROM_VARIABLE")"
+          if [ -z "${FROM_SECRET//[[:space:]]/}" ] && [ -z "${FROM_VARIABLE//[[:space:]]/}" ]; then
+            echo "::error title=Missing WEB3FORMS_ACCESS_KEY::Not visible to this job. Add it under Settings > Secrets and variables > Actions as a REPOSITORY secret or variable (not an Environment one, not Dependabot), with the exact name WEB3FORMS_ACCESS_KEY. The contact form needs it at build time."
             exit 1
           fi
       - uses: actions/setup-node@v4

@@ -26,6 +26,7 @@
   --ph: #5f7f70;
   --building: #b45309;
   --planned: #3b5bdb;
+  --danger: #b42318;
   --sky-opacity: 0.3;
   --sky-filter: brightness(0) sepia(1) hue-rotate(110deg) saturate(2.5); /* white stars become dark green ink on the pale sky */
   --nebula-warm: rgba(240, 140, 60, 0.26);
@@ -57,6 +58,7 @@
   --ph: #7fa592;
   --building: #f5b46a;
   --planned: #9fb8ff;
+  --danger: #ff8a8a;
   --sky-opacity: 0.5;
   --sky-filter: none;
   --nebula-warm: rgba(230, 120, 50, 0.16);
@@ -86,6 +88,7 @@
   --color-ph: var(--ph);
   --color-building: var(--building);
   --color-planned: var(--planned);
+  --color-danger: var(--danger);
   --font-sans: ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --shadow-glow: 0 0 24px var(--glow);
@@ -317,6 +320,10 @@ body::before {
 }
 .spa-scroll::-webkit-scrollbar {
   display: none;
+}
+.spa-scroll[data-scroll-locked] {
+  /* Baby Alien intro is playing: no touch, keyboard, scrollbar or trackpad scrolling (set by usePager). */
+  overflow-y: hidden;
 }
 .sec {
   scroll-snap-align: start;

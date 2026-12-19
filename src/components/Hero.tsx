@@ -1,10 +1,11 @@
-import { useRef, type RefObject } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 import { AlienBaby } from '@/components/AlienBaby'
 import { AlienHead } from '@/components/AlienHead'
 import { ScrollChevrons } from '@/components/ScrollChevrons'
 import { SparklesIcon } from '@/components/SparklesIcon'
 import { profile } from '@/data/profile'
 import { useHeroIntro } from '@/hooks/useHeroIntro'
+import { useIntroLock } from '@/hooks/useIntroLock'
 import { useScrollFade } from '@/hooks/useScrollFade'
 
 type Props = {
@@ -13,6 +14,8 @@ type Props = {
   onNext: () => void
   onMissions: () => void
   onContact: () => void
+  /** Reports whether the intro is still playing (the page blocks scrolling and navigation meanwhile). */
+  onLockChange: (locked: boolean) => void
 }
 
 function SendIcon() {
@@ -31,13 +34,15 @@ function ArrowIcon() {
   )
 }
 
-export function Hero({ scrollerRef, onNext, onMissions, onContact }: Props) {
+export function Hero({ scrollerRef, onNext, onMissions, onContact, onLockChange }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
   const messageRef = useRef<HTMLDivElement>(null)
   const walkerRef = useRef<HTMLDivElement>(null)
   // Intro: the greeting is unveiled by the baby alien walking across the screen, then the baby peeks
   // from the top right corner, and after a hold its head flies to the scroll-cue head.
   const phase = useHeroIntro(messageRef, walkerRef)
+  const locked = useIntroLock(phase)
+  useEffect(() => onLockChange(locked), [locked, onLockChange])
   // The scroll cue fades out as you scroll past the hero and back in when you return.
   const cueRef = useScrollFade<HTMLButtonElement>(sectionRef, 0.4, scrollerRef)
 
@@ -67,7 +72,8 @@ export function Hero({ scrollerRef, onNext, onMissions, onContact }: Props) {
           <button
             type="button"
             onClick={onMissions}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-accent bg-accent px-[18px] text-sm font-bold text-on-accent shadow-glow"
+            disabled={locked}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-accent bg-accent px-[18px] text-sm font-bold text-on-accent shadow-glow disabled:cursor-not-allowed disabled:opacity-45"
           >
             View missions
             <ArrowIcon />
@@ -75,7 +81,8 @@ export function Hero({ scrollerRef, onNext, onMissions, onContact }: Props) {
           <button
             type="button"
             onClick={onContact}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-card px-[18px] text-sm font-bold text-accent"
+            disabled={locked}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-line bg-card px-[18px] text-sm font-bold text-accent disabled:cursor-not-allowed disabled:opacity-45"
           >
             Transmit a signal
             <SendIcon />
@@ -111,6 +118,7 @@ export function Hero({ scrollerRef, onNext, onMissions, onContact }: Props) {
         type="button"
         ref={cueRef}
         onClick={onNext}
+        disabled={locked}
         aria-label="Scroll to about section"
         className="absolute cursor-pointer border-0 bg-transparent p-0 bottom-6 left-1/2 flex w-max max-w-full -translate-x-1/2 flex-col items-center gap-1 text-accent"
       >
