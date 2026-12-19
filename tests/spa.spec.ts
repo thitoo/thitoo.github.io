@@ -157,7 +157,7 @@ test.describe('navigation (criterion 4)', () => {
 })
 
 test.describe('phone layout (criterion 5)', () => {
-  test('every page fits one screen with no inner overflow', async ({ page }, info) => {
+  test('every page is exactly one screen tall, content scrolls inside it, nothing overflows sideways', async ({ page }, info) => {
     test.skip(isDesktop(info.project.name), 'phone viewports only')
     await page.goto('/')
     const result = await page.evaluate(() => {
@@ -165,13 +165,99 @@ test.describe('phone layout (criterion 5)', () => {
       const secs = Array.from(sc.querySelectorAll<HTMLElement>('[data-sec]'))
       return {
         count: secs.length,
-        tall: secs.filter((s) => s.scrollHeight > sc.clientHeight + 1).map((s) => s.id),
-        sideways: document.documentElement.scrollWidth > window.innerWidth || sc.scrollWidth > sc.clientWidth,
+        // The hero must fit; every other page is one screen tall and scrolls its own overflow.
+        heroFits: secs[0].offsetHeight <= sc.clientHeight + 1,
+        notOneScreen: secs.slice(1).filter((s) => Math.abs(s.offsetHeight - sc.clientHeight) > 1).map((s) => s.id),
+        sideways: document.documentElement.scrollWidth > window.innerWidth || sc.scrollWidth > sc.clientWidth || secs.some((s) => s.scrollWidth > s.clientWidth),
       }
     })
     expect(result.count).toBe(7)
-    expect(result.tall).toEqual([])
+    expect(result.heroFits).toBe(true)
+    expect(result.notOneScreen).toEqual([])
     expect(result.sideways).toBe(false)
+  })
+
+  test('missions are one column on phones and the last card is reachable inside the page', async ({ page }, info) => {
+    test.skip(isDesktop(info.project.name), 'phone viewports only')
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await page.locator('#nav-panel').getByRole('button', { name: './missions' }).click()
+    await expect.poll(() => onPage(page, 3)).toBe(true)
+    const grid = page.locator('#missions article').first().locator('..')
+    expect(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(1)
+    await page.locator('#missions article').last().scrollIntoViewIfNeeded()
+    await expect(page.locator('#missions article').last()).toBeInViewport()
+    expect(await onPage(page, 3)).toBe(true) // the page scrolled itself, the pager did not move
+  })
+})
+
+test.describe('page content scrolls before the pager moves on', () => {
+  const inner = (page: import('@playwright/test').Page) =>
+    page.evaluate(() => {
+      const s = document.querySelector('#missions') as HTMLElement
+      return { top: s.scrollTop, max: s.scrollHeight - s.clientHeight }
+    })
+
+  test('down: through the page content, then the next page; up: back through it, then the previous page', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'wheel gestures run on desktop')
+    await page.goto('/')
+    await page.getByRole('navigation', { name: 'Pages' }).getByRole('button', { name: 'Go to missions' }).click()
+    await expect.poll(() => onPage(page, 3)).toBe(true)
+    expect((await inner(page)).max).toBeGreaterThan(200) // 8 missions are taller than 900px
+    expect((await inner(page)).top).toBe(0)
+
+    // Down: the page scrolls itself, the pager stays on page 4.
+    await page.mouse.move(700, 450)
+    for (let i = 0; i < 30; i++) {
+      const { top, max } = await inner(page)
+      if (top >= max - 8) break
+      await page.mouse.wheel(0, 300)
+      await page.waitForTimeout(150)
+      expect(await onPage(page, 3)).toBe(true)
+    }
+    const end = await inner(page)
+    expect(end.top).toBeGreaterThan(end.max - 16)
+
+    // At the end of the content the next step moves to the next page.
+    await page.waitForTimeout(400)
+    await page.mouse.wheel(0, 300)
+    await expect.poll(() => onPage(page, 4)).toBe(true)
+
+    // Up from the next page: back on missions, at the END of its content (not reset to the top).
+    await page.waitForTimeout(1000)
+    await page.mouse.wheel(0, -300)
+    await expect.poll(() => onPage(page, 3)).toBe(true)
+    const back = await inner(page)
+    expect(back.top).toBeGreaterThan(back.max - 16)
+
+    // Up through the content, still on page 4, then to the previous page.
+    await page.waitForTimeout(1000)
+    for (let i = 0; i < 30; i++) {
+      if ((await inner(page)).top <= 8) break
+      await page.mouse.wheel(0, -300)
+      await page.waitForTimeout(150)
+      expect(await onPage(page, 3)).toBe(true)
+    }
+    expect((await inner(page)).top).toBeLessThanOrEqual(8)
+    await page.waitForTimeout(400)
+    await page.mouse.wheel(0, -300)
+    await expect.poll(() => onPage(page, 2)).toBe(true)
+  })
+
+  test('jumping to a page with the nav starts it at the top', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'wheel gestures run on desktop')
+    await page.goto('/')
+    const dots = page.getByRole('navigation', { name: 'Pages' })
+    await dots.getByRole('button', { name: 'Go to missions' }).click()
+    await expect.poll(() => onPage(page, 3)).toBe(true)
+    await page.mouse.move(700, 450)
+    await page.mouse.wheel(0, 500)
+    await expect.poll(async () => (await inner(page)).top).toBeGreaterThan(100)
+    await dots.getByRole('button', { name: 'Go to toolkit' }).click()
+    await expect.poll(() => onPage(page, 2)).toBe(true)
+    await dots.getByRole('button', { name: 'Go to missions' }).click()
+    await expect.poll(() => onPage(page, 3)).toBe(true)
+    expect((await inner(page)).top).toBe(0)
   })
 })
 
@@ -308,5 +394,112 @@ test.describe('scroll lock during the intro', () => {
     await page.keyboard.press('PageDown')
     await page.waitForTimeout(1000)
     expect(await onPage(page, 0)).toBe(true)
+  })
+})
+
+test.describe('design v3: details toggles, logs box, back-to-top', () => {
+  const show = (page: import('@playwright/test').Page, id: string) =>
+    page.evaluate((sec) => document.getElementById(sec)!.scrollIntoView(), id)
+
+  for (const [id, card, panelHas] of [
+    ['toolkit', 'article', 'p'],
+    ['missions', 'article', 'p'],
+  ] as const) {
+    test(`phone: ${id} cards start collapsed and the details toggle opens and closes them (criterion 10)`, async ({ page }, info) => {
+      test.skip(isDesktop(info.project.name), 'phone viewports only')
+      await page.goto('/')
+      await show(page, id)
+      const first = page.locator(`#${id} ${card}`).first()
+      const toggle = first.getByRole('button', { name: /details|less/ })
+      const panel = first.locator('.more')
+      await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+      await expect(toggle).toHaveText('details')
+      await expect(panel.locator(panelHas).first()).toBeHidden()
+      await toggle.click()
+      await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+      await expect(toggle).toHaveText('less')
+      await expect(panel.locator(panelHas).first()).toBeVisible()
+      await toggle.click()
+      await expect(toggle).toHaveText('details')
+      await expect(panel.locator(panelHas).first()).toBeHidden()
+    })
+  }
+
+  test('phone: links inside a collapsed mission card cannot take focus', async ({ page }, info) => {
+    test.skip(isDesktop(info.project.name), 'phone viewports only')
+    await page.goto('/')
+    await show(page, 'missions')
+    const link = page.locator('#missions .more a').first()
+    await expect(link).toBeHidden()
+    expect(await link.evaluate((el) => getComputedStyle(el).visibility)).toBe('hidden')
+  })
+
+  test('desktop: no toggle, details are always visible', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'desktop only')
+    await page.goto('/')
+    await expect(page.locator('#missions .more-btn').first()).toBeHidden()
+    await expect(page.locator('#missions .more p').first()).toBeVisible()
+    await expect(page.locator('#toolkit .more p').first()).toBeVisible()
+  })
+
+  test('phone toggle has no transition under reduced motion', async ({ page }, info) => {
+    test.skip(isDesktop(info.project.name), 'phone viewports only')
+    await page.goto('/')
+    const d = await page.locator('#missions .more').first().evaluate((el) => getComputedStyle(el).transitionDuration)
+    expect(d.split(',').every((v) => parseFloat(v) === 0)).toBe(true)
+  })
+
+  test('mission meta is two lines: "mission 01" then the category', async ({ page }) => {
+    await page.goto('/')
+    const meta = page.locator('#missions article').first().locator('span.leading-snug > span')
+    await expect(meta).toHaveCount(2)
+    await expect(meta.nth(0)).toHaveText('mission 01')
+    await expect(meta.nth(1)).toHaveText('Full-stack web app')
+  })
+
+  test('logs: every entry is in a focusable scroll box capped at 46vh', async ({ page }) => {
+    await page.goto('/')
+    const box = page.getByRole('list', { name: "Captain's log entries" })
+    await expect(box).toHaveAttribute('tabindex', '0')
+    expect(await box.locator('> li').count()).toBe(6)
+    const r = await box.evaluate((el) => ({ max: getComputedStyle(el).maxHeight, vh: window.innerHeight, h: el.clientHeight }))
+    expect(parseFloat(r.max)).toBeCloseTo(r.vh * 0.46, 0)
+    expect(r.h).toBeLessThanOrEqual(r.vh * 0.46 + 1)
+  })
+
+  test('wheel over the logs box scrolls it to its end before the page changes (criterion 9)', async ({ page }, info) => {
+    test.skip(!isDesktop(info.project.name), 'wheel gestures run on desktop')
+    await page.setViewportSize({ width: 1440, height: 700 }) // short enough that the 6 logs overflow the 46vh box
+    await page.goto('/')
+    await page.getByRole('navigation', { name: 'Pages' }).getByRole('button', { name: 'Go to logs' }).click()
+    await expect.poll(() => onPage(page, 5)).toBe(true)
+    const box = page.getByRole('list', { name: "Captain's log entries" })
+    const state = () => box.evaluate((el) => ({ top: el.scrollTop, max: el.scrollHeight - el.clientHeight }))
+    expect((await state()).max).toBeGreaterThan(20)
+    const bb = (await box.boundingBox())!
+    await page.mouse.move(bb.x + bb.width / 2, bb.y + 60)
+    for (let i = 0; i < 20; i++) {
+      const s = await state()
+      if (s.top >= s.max - 1) break
+      await page.mouse.wheel(0, 120)
+      await page.waitForTimeout(150)
+      expect(await onPage(page, 5)).toBe(true) // the box scrolls, the page stays
+    }
+    const end = await state()
+    expect(end.top).toBeGreaterThanOrEqual(end.max - 1)
+    await page.waitForTimeout(500) // past the momentum pause
+    await page.mouse.wheel(0, 200)
+    await expect.poll(() => onPage(page, 6)).toBe(true)
+  })
+
+  test('back-to-top shows the label, hides on pages 1 and 2 and returns to page 1', async ({ page }) => {
+    await page.goto('/')
+    const btn = page.getByRole('button', { name: 'Back to top' })
+    await expect(btn).toBeHidden()
+    await page.evaluate(() => document.getElementById('missions')!.scrollIntoView())
+    await expect(btn).toBeVisible()
+    await expect(btn).toHaveText('back to top')
+    await btn.click()
+    await expect.poll(() => onPage(page, 0)).toBe(true)
   })
 })

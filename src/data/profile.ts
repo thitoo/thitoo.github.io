@@ -119,7 +119,7 @@ export const toolkit = {
 // Missions (page 4). Entries in [BRACKETS] are placeholders from the design: replace them with real content.
 export const missions: Mission[] = [
   {
-    kind: "Fullstack web app",
+    kind: "Full-stack web app",
     status: "building",
     title: "Ecommerce & Delivery Platform",
     logo: "/logos/yakkan.png",
@@ -161,7 +161,7 @@ export const missions: Mission[] = [
     logo: "alien",
     description:
       "This site: a themed personal portfolio with an animated alien, light and dark modes, and privacy-friendly analytics.",
-    tags: ["Claude", "Typescript", "React", "Vite", "Tailwind", "Umami"],
+    tags: ["Claude", "Typescript", "React", "Vite", "Tailwind", "Umami", "Web3Forms"],
     live: [{ label: "web", href: "https://thitoo.github.io" }],
   },
   {
@@ -321,7 +321,7 @@ export const path: PathStop[] = [
   {
     label: "ground control",
     period: "2025 → now",
-    title: "Scrum Team",
+    title: "Scrum Master",
     org: "Yoma Fleet",
     summary: "Running Scrum for product, BA, design, QA and engineering teams.",
   },
