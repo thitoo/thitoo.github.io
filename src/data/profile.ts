@@ -133,6 +133,7 @@ export const missions: Mission[] = [
       "PostgreSQL",
       "Typescript",
       "React",
+      "React Native",
       "Vite",
       "Tailwind & shadcn",
     ],
