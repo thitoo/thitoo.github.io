@@ -17,6 +17,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Fail fast: without the key the contact form ships broken (every submit errors).
+      # Repository-level secret or variable. Environment-scoped ones are not visible to this job.
+      - name: Require the contact form key
+        env:
+          WEB3FORMS_ACCESS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY || vars.WEB3FORMS_ACCESS_KEY }}
+        run: |
+          if [ -z "${WEB3FORMS_ACCESS_KEY//[[:space:]]/}" ]; then
+            echo "::error title=Missing WEB3FORMS_ACCESS_KEY::Set WEB3FORMS_ACCESS_KEY as a repository secret or variable (Settings > Secrets and variables > Actions). The contact form needs it at build time."
+            exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -28,7 +38,7 @@ jobs:
       - run: bun run lint
       - run: bun run build
         env:
-          VITE_WEB3FORMS_KEY: ${{ vars.WEB3FORMS_ACCESS_KEY }}
+          VITE_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_ACCESS_KEY || vars.WEB3FORMS_ACCESS_KEY }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
