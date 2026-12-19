@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type SubmitEvent } from 'react'
+import { useRef, useState, type ReactNode, type SubmitEvent } from 'react'
 import { AlienHead } from '@/components/AlienHead'
 import { Briefcase, Code, Send } from '@/components/icons'
 import { Kicker, Page } from '@/components/Page'
@@ -24,11 +24,44 @@ function Channel({ href, icon, children }: { href: string; icon: ReactNode; chil
 const fieldClass =
   'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
 
+type Field = 'email' | 'message'
+type Errors = Partial<Record<Field, string>>
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/** Both fields are required. Messages are shown inline under the field. */
+function validate(email: string, message: string): Errors {
+  const errors: Errors = {}
+  if (!email.trim()) errors.email = 'Please enter email.'
+  else if (!EMAIL_PATTERN.test(email.trim())) errors.email = 'Enter a valid email address, like you@example.com.'
+  if (!message.trim()) errors.message = 'Please enter your message.'
+  return errors
+}
+
+function FieldError({ id, children }: { id: string; children?: string }) {
+  if (!children) return null
+  return (
+    <p id={id} role="alert" className="mt-1.5 text-xs text-danger">
+      {children}
+    </p>
+  )
+}
+
 export function Contact({ seen }: { seen: boolean }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [errors, setErrors] = useState<Errors>({})
+  const emailRef = useRef<HTMLInputElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+  const clearError = (field: Field) => setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev))
   const submit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
+    const found = validate(String(data.get('email') ?? ''), String(data.get('message') ?? ''))
+    setErrors(found)
+    if (found.email || found.message) {
+      ;(found.email ? emailRef : messageRef).current?.focus()
+      return
+    }
     if (data.get('botcheck')) return setStatus('sent') // honeypot: bots tick the hidden box, humans never see it
     setStatus('sending')
     try {
@@ -84,23 +117,50 @@ export function Contact({ seen }: { seen: boolean }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={submit} className="space-y-4 max-sm:space-y-3">
+            <form onSubmit={submit} noValidate className="space-y-4 max-sm:space-y-3">
               <div>
                 <label htmlFor="spa-email" className="text-xs text-muted">
                   email
                 </label>
-                <input id="spa-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com" className={fieldClass} />
+                <input
+                  ref={emailRef}
+                  id="spa-email"
+                  name="email"
+                  type="email"
+                  required
+                  aria-required="true"
+                  aria-invalid={errors.email ? true : undefined}
+                  aria-describedby={errors.email ? 'spa-email-err' : undefined}
+                  onChange={() => clearError('email')}
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  className={`${fieldClass} ${errors.email ? 'border-danger!' : ''}`}
+                />
+                <FieldError id="spa-email-err">{errors.email}</FieldError>
               </div>
               <div>
                 <label htmlFor="spa-msg" className="text-xs text-muted">
                   message
                 </label>
-                <textarea id="spa-msg" name="message" rows={3} required placeholder="What are we building?" className={`${fieldClass} resize-y`} />
+                <textarea
+                  ref={messageRef}
+                  id="spa-msg"
+                  name="message"
+                  rows={3}
+                  required
+                  aria-required="true"
+                  aria-invalid={errors.message ? true : undefined}
+                  aria-describedby={errors.message ? 'spa-msg-err' : undefined}
+                  onChange={() => clearError('message')}
+                  placeholder="What are we building?"
+                  className={`${fieldClass} resize-y ${errors.message ? 'border-danger!' : ''}`}
+                />
+                <FieldError id="spa-msg-err">{errors.message}</FieldError>
               </div>
               <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               {status === 'error' && (
                 <p role="alert" className="text-sm text-fg">
-                  The signal got lost. Try again, or use the email button.
+                  The signal got lost. Try again, or use the email thitoo07@gmail.com or find me on linkin.
                 </p>
               )}
               <button
@@ -111,7 +171,7 @@ export function Contact({ seen }: { seen: boolean }) {
                 {status === 'sending' ? 'Transmitting…' : 'Transmit signal'}
                 <Send size={16} />
               </button>
-              <p className="text-xs text-muted">Your message is delivered by Web3Forms.</p>
+              <p className="text-xs text-muted">Your message is delivered to my box directly.</p>
             </form>
           )}
         </div>
