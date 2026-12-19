@@ -10,8 +10,12 @@ export function Logs({ seen }: { seen: boolean }) {
       <p className="rise r3 mt-3 text-[clamp(15px,0.3vw+12px,17px)] text-muted">
         Notes from the build: AI-augmented development, learning Go, and shipping products people enjoy.
       </p>
-      <ol className="mt-7 border-t border-line">
-        {/* Phones show the 4 latest logs so the page fits one screen. */}
+      {/* All logs in a scroll box: the box scrolls first, then the page (see usePager). Focusable so the keyboard can scroll it. */}
+      <ol
+        tabIndex={0}
+        aria-label="Captain's log entries"
+        className="logs-box mt-5 max-h-[46vh] overflow-y-auto overscroll-y-auto border-t border-line"
+      >
         {logs.map((log, i) => {
           const body = (
             <>
@@ -27,13 +31,13 @@ export function Logs({ seen }: { seen: boolean }) {
             </>
           )
           return (
-            <li key={log.number} className={`rise r${Math.min(i + 3, 6)} border-b border-line ${i >= 4 ? 'max-sm:hidden' : ''}`}>
+            <li key={log.number} className={`rise r${Math.min(i + 3, 6)} border-b border-line`}>
               {log.href ? (
-                <a href={log.href} className="flex items-center gap-2 py-4 text-accent hover:bg-halo">
+                <a href={log.href} className="flex items-center gap-2 py-3.5 text-accent hover:bg-halo">
                   {body}
                 </a>
               ) : (
-                <div className="flex items-center gap-2 py-4 text-accent">{body}</div>
+                <div className="flex items-center gap-2 py-3.5 text-accent">{body}</div>
               )}
             </li>
           )

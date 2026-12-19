@@ -23,6 +23,7 @@ type P = { size?: number }
 
 export const ArrowRight = (p: P) => <Icon {...p}><path d="M5 12h14M13 6l6 6-6 6" /></Icon>
 export const ArrowUpRight = (p: P) => <Icon {...p}><path d="M7 17 17 7M8 7h9v9" /></Icon>
+export const ChevronDown = (p: P) => <Icon {...p}><path d="m6 9 6 6 6-6" /></Icon>
 export const Send = (p: P) => <Icon {...p}><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" /></Icon>
 export const Code = (p: P) => <Icon {...p}><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></Icon>
 export const Chart = (p: P) => <Icon {...p}><path d="M3 3v18h18M8 17v-5M13 17V8M18 17v-9" /></Icon>

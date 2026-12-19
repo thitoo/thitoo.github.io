@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { SparklesIcon } from '@/components/SparklesIcon'
 import { PAGES } from '@/data/pages'
+import { useScrollable } from '@/hooks/useScrollable'
 
 type PageProps = {
   index: number
@@ -8,17 +9,26 @@ type PageProps = {
   children: ReactNode
 }
 
-/** One full-screen page of the scroller. Marked children (`rise r1`..`r6`) animate in when seen. */
+/**
+ * One full-screen page of the scroller. It is exactly one screen tall and scrolls its own content when it
+ * is taller (the pager moves on to the next page only at the edge). Marked children (`rise r1`..`r6`)
+ * animate in when seen.
+ */
 export function Page({ index, seen, children }: PageProps) {
   const label = PAGES[index]
+  // A page that scrolls itself must be reachable by keyboard so its content can be scrolled with the arrow keys.
+  const { ref, scrollable } = useScrollable<HTMLElement>()
   return (
     <section
+      ref={ref}
+      tabIndex={scrollable ? 0 : undefined}
       id={label}
       data-sec=""
       aria-labelledby={`h-${label}`}
-      className={`sec relative box-border flex min-h-full flex-col justify-center pt-24 pb-24 ${seen ? 'seen' : ''}`}
+      className={`sec sec-scroll relative box-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent flex h-full flex-col overflow-x-hidden overflow-y-auto pt-24 pb-24 ${seen ? 'seen' : ''}`}
     >
-      <div className="mx-auto w-full max-w-[1040px] px-6">{children}</div>
+      {/* my-auto centres short content and falls back to top-aligned (never clipped) when it overflows */}
+      <div className="mx-auto my-auto w-full max-w-[1040px] px-6">{children}</div>
     </section>
   )
 }
