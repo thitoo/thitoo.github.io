@@ -1,9 +1,11 @@
 import { useRef, useState, type ReactNode, type SubmitEvent } from 'react'
 import { AlienHead } from '@/components/AlienHead'
+import { FieldError } from '@/components/FieldError'
 import { Briefcase, Code, Send } from '@/components/icons'
 import { Kicker, Page } from '@/components/Page'
 import { profile } from '@/data/profile'
 import { sendContact } from '@/lib/sendContact'
+import { validate, type Errors, type Field } from '@/lib/validate'
 
 const YEAR = new Date().getFullYear()
 
@@ -23,29 +25,6 @@ function Channel({ href, icon, children }: { href: string; icon: ReactNode; chil
 
 const fieldClass =
   'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
-
-type Field = 'email' | 'message'
-type Errors = Partial<Record<Field, string>>
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-/** Both fields are required. Messages are shown inline under the field. */
-function validate(email: string, message: string): Errors {
-  const errors: Errors = {}
-  if (!email.trim()) errors.email = 'Please enter email.'
-  else if (!EMAIL_PATTERN.test(email.trim())) errors.email = 'Enter a valid email address, like you@example.com.'
-  if (!message.trim()) errors.message = 'Please enter your message.'
-  return errors
-}
-
-function FieldError({ id, children }: { id: string; children?: string }) {
-  if (!children) return null
-  return (
-    <p id={id} role="alert" className="mt-1.5 text-xs text-danger">
-      {children}
-    </p>
-  )
-}
 
 export function Contact({ seen }: { seen: boolean }) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
