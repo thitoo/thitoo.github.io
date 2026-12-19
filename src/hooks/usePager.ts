@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { prefersReducedMotion } from '@/lib/motion'
 
 const WHEEL_LOCK_MS = 900
 const MIN_WHEEL_DELTA = 6
 const ACTIVE_LINE = 0.45 // a page is active once its top passes 45% of the viewport height
 const VISIBLE_MIN = 0.04 // a page counts as visible above 4% of the viewport height
-
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * One full-viewport scroller that moves one page at a time. Pages are the `[data-sec]` children of
@@ -15,20 +14,39 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
  *  - `active`: the last page whose top is at or above 45% of the viewport
  *  - `seen`: pages with more than 4% on screen (drives the rise-in animation)
  *  - `go(i)`: scroll to page `i` (instant under prefers-reduced-motion)
+ *
+ * While `locked` (the Baby Alien intro is playing) nothing can leave page 1: `go` and the wheel do
+ * nothing, the scroller gets `data-scroll-locked` (CSS `overflow-y: hidden` stops touch, keyboard and
+ * scrollbar scrolling) and every other page is `inert` so Tab cannot jump into it.
  */
-export function usePager() {
+export function usePager(locked = false) {
   const scrollerRef = useRef<HTMLElement>(null)
   const [active, setActive] = useState(0)
   const [seen, setSeen] = useState<number[]>([])
   const activeRef = useRef(0)
+  const lockedRef = useRef(locked)
 
   const go = useCallback((index: number) => {
     const scroller = scrollerRef.current
-    if (!scroller) return
+    if (!scroller || lockedRef.current) return
     const pages = scroller.querySelectorAll<HTMLElement>('[data-sec]')
     const target = pages[Math.max(0, Math.min(pages.length - 1, index))]
     if (target) scroller.scrollTo({ top: target.offsetTop, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
   }, [])
+
+  useEffect(() => {
+    lockedRef.current = locked
+    const scroller = scrollerRef.current
+    if (!scroller || !locked) return
+    const others = Array.from(scroller.querySelectorAll<HTMLElement>('[data-sec]:not([data-hero])'))
+    scroller.dataset.scrollLocked = ''
+    scroller.scrollTo({ top: 0, behavior: 'instant' })
+    others.forEach((el) => el.setAttribute('inert', ''))
+    return () => {
+      delete scroller.dataset.scrollLocked
+      others.forEach((el) => el.removeAttribute('inert'))
+    }
+  }, [locked])
 
   useEffect(() => {
     const scroller = scrollerRef.current
@@ -57,11 +75,14 @@ export function usePager() {
     }
 
     const onScroll = () => {
+      if (lockedRef.current && scroller.scrollTop !== 0) scroller.scrollTo({ top: 0, behavior: 'instant' }) // last line of defence
       if (!frame) frame = requestAnimationFrame(measure)
     }
 
     const onWheel = (e: WheelEvent) => {
-      if (e.ctrlKey || Math.abs(e.deltaY) < MIN_WHEEL_DELTA) return
+      if (e.ctrlKey) return
+      if (lockedRef.current) return e.preventDefault()
+      if (Math.abs(e.deltaY) < MIN_WHEEL_DELTA) return
       const page = pages()[activeRef.current]
       if (!page) return
       const dir = e.deltaY > 0 ? 1 : -1

@@ -40,6 +40,10 @@ New pages and design updates are built from Claude Design output. Adapt that out
 - Theme colors are CSS variables (e.g. `--accent`, `--surface`) defined in `src/index.css`; the alien SVG components derive their colors from them with `color-mix`.
 - Animations (`.alien-beckon`, `.alien-walking`, `.alien-head-bob`) are in `src/index.css`, not in the components.
 
+### Scroll lock during the intro
+
+While the Baby Alien intro plays (walk, peek, and the ~1.1s head flight) the page cannot leave page 1. `src/hooks/useIntroLock.ts` turns the hero's `phase` (read only, from `useHeroIntro`) into `locked`: it starts locked, releases 1.2s after `done` (only if View Transitions exist), never re-locks, never locks under `prefers-reduced-motion`, and has a 20s failsafe. `Hero` reports it through `onLockChange`; `App` passes it to `usePager(locked)`, `Header` and `PageDots`. While locked: `go()` and the wheel do nothing, the scroller has `data-scroll-locked` (CSS `overflow-y: hidden` stops touch, keyboard and scrollbar), pages other than the hero are `inert`, and the nav, dots and hero buttons are `disabled`. Do not implement or change this inside `useHeroIntro`. Tests default to `reducedMotion: 'reduce'` (`playwright.config.ts`) so they are not held by the intro; the intro and lock tests set `reducedMotion: 'no-preference'`.
+
 ### Hero intro sequence (spans several files)
 
 `src/hooks/useHeroIntro.ts` drives a three-phase state machine, `walk` -> `peek` -> `done`, used by `Hero`:

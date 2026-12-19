@@ -4,9 +4,9 @@ import { PAGES } from '@/data/pages'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { profile } from '@/data/profile'
 
-type Props = { active: number; go: (index: number) => void }
+type Props = { active: number; go: (index: number) => void; locked?: boolean }
 
-export function Header({ active, go }: Props) {
+export function Header({ active, go, locked = false }: Props) {
   const [menuOpen, setMenuOpen] = useState(false)
   const choose = (i: number) => {
     setMenuOpen(false)
@@ -34,8 +34,9 @@ export function Header({ active, go }: Props) {
                   key={label}
                   type="button"
                   onClick={() => go(i)}
+                  disabled={locked}
                   aria-current={on ? 'true' : 'false'}
-                  className={`inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent px-[11px] text-sm underline-offset-[7px] decoration-2 ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent px-[11px] text-sm underline-offset-[7px] decoration-2 disabled:cursor-not-allowed disabled:opacity-45 ${
                     on ? 'text-accent underline' : 'text-muted hover:text-accent'
                   }`}
                 >
@@ -48,10 +49,11 @@ export function Header({ active, go }: Props) {
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
+            disabled={locked}
             aria-expanded={menuOpen}
             aria-controls="nav-panel"
             aria-label="Menu"
-            className="ml-2 hidden min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 max-sm:inline-flex"
+            className="ml-2 hidden min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 disabled:cursor-not-allowed disabled:opacity-45 max-sm:inline-flex"
           >
             <span className="rounded-md border border-line bg-surface px-2.5 py-1 text-xs text-accent">{menuOpen ? '✕ close' : '☰ menu'}</span>
           </button>
@@ -64,8 +66,9 @@ export function Header({ active, go }: Props) {
               key={label}
               type="button"
               onClick={() => choose(i)}
+              disabled={locked}
               aria-current={i === active ? 'true' : 'false'}
-              className={`flex min-h-12 cursor-pointer items-center border-0 border-b border-line bg-transparent p-0 text-left text-base ${
+              className={`flex min-h-12 cursor-pointer items-center border-0 border-b border-line bg-transparent p-0 text-left text-base disabled:cursor-not-allowed disabled:opacity-45 ${
                 i === active ? 'text-accent' : 'text-muted'
               }`}
             >

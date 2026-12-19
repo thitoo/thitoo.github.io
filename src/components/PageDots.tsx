@@ -1,9 +1,9 @@
 import { PAGES } from '@/data/pages'
 
-type Props = { active: number; go: (index: number) => void }
+type Props = { active: number; go: (index: number) => void; locked?: boolean }
 
 /** Page dots, shown from 1100px wide. */
-export function PageDots({ active, go }: Props) {
+export function PageDots({ active, go, locked = false }: Props) {
   return (
     <nav
       aria-label="Pages"
@@ -14,9 +14,10 @@ export function PageDots({ active, go }: Props) {
           key={label}
           type="button"
           onClick={() => go(i)}
+          disabled={locked}
           aria-label={`Go to ${label}`}
           aria-current={i === active ? 'true' : 'false'}
-          className="flex min-h-[26px] w-11 cursor-pointer items-center justify-center border-0 bg-transparent py-1"
+          className="flex min-h-[26px] w-11 cursor-pointer items-center justify-center border-0 bg-transparent py-1 disabled:cursor-not-allowed disabled:opacity-45"
         >
           <span
             className="block w-1.5 rounded-full transition-[height,background-color] duration-300"

@@ -8,7 +8,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
+  // Reduced motion by default: the Baby Alien intro locks scrolling for about 13s, so tests that page right
+  // after load would wait for it. The intro and scroll lock tests opt back in with `no-preference`.
+  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure', reducedMotion: 'reduce' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'phone-393', use: { ...devices['Desktop Chrome'], viewport: { width: 393, height: 852 } } },

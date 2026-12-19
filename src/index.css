@@ -321,6 +321,10 @@ body::before {
 .spa-scroll::-webkit-scrollbar {
   display: none;
 }
+.spa-scroll[data-scroll-locked] {
+  /* Baby Alien intro is playing: no touch, keyboard, scrollbar or trackpad scrolling (set by usePager). */
+  overflow-y: hidden;
+}
 .sec {
   scroll-snap-align: start;
   scroll-snap-stop: always;
