@@ -1,6 +1,6 @@
 import { About } from '@/components/About'
 import { BackToTop } from '@/components/BackToTop'
-// import { Contact } from '@/components/Contact'
+import { Contact } from '@/components/Contact'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
 import { Logs } from '@/components/Logs'
@@ -23,7 +23,7 @@ export default function App() {
         <Missions seen={seen.includes(3)} />
         <Path seen={seen.includes(4)} />
         <Logs seen={seen.includes(5)} />
-        {/* <Contact seen={seen.includes(6)} /> */}
+        <Contact seen={seen.includes(6)} />
       </main>
       <Header active={active} go={go} />
       <PageDots active={active} go={go} />

@@ -1,9 +1,9 @@
-import { type ReactNode } from 'react'
+import { useState, type ReactNode, type SubmitEvent } from 'react'
 import { AlienHead } from '@/components/AlienHead'
-import { Briefcase, Code } from '@/components/icons'
+import { Briefcase, Code, Send } from '@/components/icons'
 import { Kicker, Page } from '@/components/Page'
 import { profile } from '@/data/profile'
-// import { sendContact } from '@/lib/sendContact'
+import { sendContact } from '@/lib/sendContact'
 
 const YEAR = new Date().getFullYear()
 
@@ -21,24 +21,24 @@ function Channel({ href, icon, children }: { href: string; icon: ReactNode; chil
   )
 }
 
-// const fieldClass =
-//   'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
+const fieldClass =
+  'mt-1.5 w-full rounded-lg border border-line bg-inset px-3.5 py-3 text-sm text-fg placeholder:text-ph focus:border-accent focus:outline-none'
 
 export function Contact({ seen }: { seen: boolean }) {
-  // const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
-  // const submit = async (e: SubmitEvent<HTMLFormElement>) => {
-  //   e.preventDefault()
-  //   const data = new FormData(e.currentTarget)
-  //   if (data.get('botcheck')) return setStatus('sent') // honeypot: bots tick the hidden box, humans never see it
-  //   setStatus('sending')
-  //   try {
-  //     await sendContact({ email: String(data.get('email')), message: String(data.get('message')) })
-  //     setStatus('sent')
-  //   } catch {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const submit = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const data = new FormData(e.currentTarget)
+    if (data.get('botcheck')) return setStatus('sent') // honeypot: bots tick the hidden box, humans never see it
+    setStatus('sending')
+    try {
+      await sendContact({ email: String(data.get('email')), message: String(data.get('message')) })
+      setStatus('sent')
+    } catch {
       
-  //     setStatus('error')
-  //   }
-  // }
+      setStatus('error')
+    }
+  }
   const { linkedin, github } = profile.links
 
   return (
@@ -56,11 +56,6 @@ export function Contact({ seen }: { seen: boolean }) {
             Collaborations, product ideas or a good conversation about building with AI: my inbox is open.
           </p>
           <div className="rise r4 mt-5 flex flex-wrap gap-2.5">
-            {/* {email && (
-              <Channel href={`mailto:${email}`} icon={<Mail size={16} />}>
-                email
-              </Channel>
-            )} */}
             {linkedin && (
               <Channel href={linkedin} icon={<Briefcase size={16} />}>
                 linkedin
@@ -72,7 +67,7 @@ export function Contact({ seen }: { seen: boolean }) {
           </div>
         </div>
 
-        {/* <div className="rise r5 rounded-2xl border border-line2 bg-card p-6 shadow-[0_0_40px_var(--halo)] max-sm:p-4">
+        <div className="rise r5 rounded-2xl border border-line2 bg-card p-6 shadow-[0_0_40px_var(--halo)] max-sm:p-4">
           {status === 'sent' ? (
             <div role="status" className="flex flex-col items-center gap-2 py-6 text-center">
               <AlienHead className="h-14 w-auto text-accent" />
@@ -119,7 +114,7 @@ export function Contact({ seen }: { seen: boolean }) {
               <p className="text-xs text-muted">Your message is delivered by Web3Forms.</p>
             </form>
           )}
-        </div> */}
+        </div>
       </div>
       <p className="rise r6 mt-10 flex items-center gap-2 text-xs tracking-wide text-muted max-sm:mt-6">
         <AlienHead className="h-5 w-auto text-accent" />© {YEAR} · transmission ends here<span className="text-accent">_</span>
