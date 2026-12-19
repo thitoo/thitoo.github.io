@@ -1,4 +1,4 @@
-// Behaviour reference from the design (canvas component class). Port the logic, not the class: in React this becomes hooks.
+// Behaviour reference from the current design (canvas component class). Port the logic, not the class: in React this becomes hooks.
 class Component extends DCLogic {
   componentDidMount() {
     this.scroller = this.scroller || document.querySelector('[data-scroller]');
@@ -26,6 +26,16 @@ class Component extends DCLogic {
     // One wheel gesture moves exactly one page.
     this.onWheel = (e) => {
       if (e.ctrlKey || Math.abs(e.deltaY) < 6) return;
+      // Content scrolls first: an inner scroll box (like the logs list) takes the wheel until it reaches its end.
+      for (let n = e.target; n && n !== sc; n = n.parentElement) {
+        const oy = getComputedStyle(n).overflowY;
+        if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 1) {
+          const more = e.deltaY > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0;
+          if (more) { e.preventDefault(); n.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY; this.innerAt = Date.now(); return; }
+        }
+      }
+      // Let trackpad momentum from that inner scroll settle before paging.
+      if (this.innerAt && Date.now() - this.innerAt < 350) { e.preventDefault(); this.innerAt = Date.now(); return; }
       const secs = this.secs();
       const i = (this.state && this.state.active) || 0;
       const s = secs[i];

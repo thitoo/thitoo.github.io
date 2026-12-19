@@ -123,14 +123,6 @@ to{opacity:1}
 to{opacity:1;transform:none}
 }
 
-.top-btn{transform:translateY(160%);opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s linear .55s}
-
-.top-btn.top-on{transform:none;opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s}
-
-.top-head{display:block;transition:transform .2s ease}
-
-.top-btn:hover .top-head{transform:translateY(-3px)}
-
 .dots{display:none}
 
 @media (min-width: 1100px){.dots{display:flex}
@@ -152,3 +144,14 @@ to{opacity:1;transform:none}
 .top-btn,.top-btn.top-on{transition:none}
 }
 
+
+/* v3 additions, copied from the current design */
+.top-btn{transform:translateY(160%);opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s linear .55s}
+.top-btn.top-on{transform:none;opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .3s ease,visibility 0s}
+.top-head{display:block;transition:transform .2s ease}
+.top-btn:hover .top-head{transform:translateY(-3px)}
+@media (max-width: 640px){.hide-sm{display:none !important}.sec{padding-top:80px !important;padding-bottom:96px !important}.work-card{flex:1 1 100% !important;padding:14px !important}.tight-sm{padding:12px !important}.hero-sec{padding-bottom:140px !important}.hero-stack{gap:14px !important}.chips-sm li{font-size:12px !important;padding:3px 10px !important}}
+.more-tg{display:none}.more-btn{display:none}.more-in{display:flex;flex-direction:column;gap:8px}
+@media (max-width: 640px){.more-tg{display:block;position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}.more-btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:44px;font-size:13px;font-weight:700;color:var(--accent);cursor:pointer;user-select:none}.more-btn svg{transition:transform .4s ease .1s}.more-tg:checked ~ .more-btn svg{transform:rotate(180deg)}.more-tg:focus-visible ~ .more-btn{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}.more-tg:checked ~ .more-btn .more-open,.more-tg:not(:checked) ~ .more-btn .more-close{display:none}.more{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .5s ease .1s,opacity .3s ease,visibility 0s linear .6s}.more-in{min-height:0;overflow:hidden}.more-tg:checked ~ .more{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .5s ease .1s,opacity .45s ease .25s,visibility 0s}}
+@media (max-width: 640px){article:has(> .more-btn){position:relative}article:has(> .more-btn) > h3{padding-right:88px}article:has(> .more-btn) > .more-btn{position:absolute;right:12px;top:49px}}
+@media (prefers-reduced-motion: reduce){.more,.more-tg:checked ~ .more,.more-btn svg{transition:none}}
